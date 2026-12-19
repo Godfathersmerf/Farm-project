@@ -12,7 +12,7 @@ Each skill leads exactly one job. Jobs own the systems the skill trees have no r
 | Cook | Farming | cooking, meals, buffs, catering |
 | Delver | Exploration | Old Mine perks, pickaxe and ore, floor maps, camping, digging fossils and coins |
 | Smith | Combat | blacksmith, weapons and armor, tool upgrades, sprinklers |
-| Politician | Speech | town gossip, approval, the town board, council votes (town rebuild) |
+| Politician | Speech | town gossip, approval, the town board, the election; as mayor, the town rebuild |
 
 ## The four jobs
 
@@ -53,7 +53,20 @@ Replaces Captain (2026-12-19). Built on what's already in the game: talking, fri
 - Combat: post bounties on the town board; when they're done, the town credits you
 - Job XP from: a rumor of yours reaching a new villager, quashing a bad rumor, hosting, a bounty you posted being finished
 - Possible mentor: Wren (mail carrier; hears everything)
-- Top perk idea: Council Seat (call town votes on rebuild projects)
+- Goal: **become mayor**. Top perk: Mayor (call town votes on rebuild projects, run the town board and festivals)
+
+Arc:
+| Stage | Job level | What you do | Skills it leans on |
+|---|---|---|---|
+| Early: get to know folk | 1-2 | hear gossip, learn each villager's likes, schedule and who they're close to | Speech, Exploration |
+| Mid: use your connections | 3-9 | broker favors between villagers, settle small feuds, post bounties for people's problems, host suppers | Speech, Farming, Combat |
+| Late: run for mayor | 10 | campaign, then election day; win and you're mayor | all four |
+
+The election (proposal):
+- Every villager casts a vote, decided in game code by their friendship with you and the tone of rumors about you.
+- **You need a majority, not everyone.** Unanimity would make rivals and rival loyalties a dead end, and with only
+  4 villagers today one bad relationship would block the goal.
+- Lose, and you can run again next year. An opposing candidate (a new villager) is optional.
 
 New pieces it needs:
 - **Approval**: one town-wide number for how the town sees you, built from friendship and the tone of rumors about you.

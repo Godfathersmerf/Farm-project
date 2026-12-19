@@ -59,7 +59,7 @@ Any single path must be playable alone. Mixing paths makes each stronger.
 | Town rebuild goal not designed | Open, see below |
 
 ## Town rebuild goal (open)
-Direction so far: a series of town council votes, called through the Politician job's Council Seat.
+Direction so far: a series of town council votes, called by the mayor (the Politician job's goal).
 - Each rebuild project needs something from all four classes (food, ore, cleared floors, votes).
 - Speech players vote and rally support; other paths supply what the project needs.
 - A solo player of any class can finish it, more slowly.
