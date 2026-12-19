@@ -44,7 +44,9 @@ Keep the needle in the target band until the timer runs out.
 - Cozy rule: a bad run lowers quality, it never ruins the dish. (Burnt Toast as a joke gift is optional.)
 - Job XP: per dish, more for a new recipe and for gold quality.
 
-## Cook job perks that change the minigame
+## Perks that change the minigame
+Update: jobs no longer have perks (they use quest lines). These could become Cook quest rewards,
+or Farming tree perks.
 Fewer checks and more forgiveness, plus a few cross-skill hooks.
 
 | Perk idea | Does |

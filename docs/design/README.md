@@ -14,6 +14,7 @@ Each page marks every item:
 | [classes/exploration.md](classes/exploration.md) | Exploration: the finder |
 | [classes/combat.md](classes/combat.md) | Combat: the key and the shield |
 | [classes/speech.md](classes/speech.md) | Speech: town life, and the multiplier |
+| [job-quests.md](job-quests.md) | Main quest line for each job: chapters, gates, rewards |
 | [jobs.md](jobs.md) | Jobs: hybrid paths that mix all four skills and own the leftover systems |
 | [../ideas/speechcraft-path.md](../ideas/speechcraft-path.md) | The raw idea behind Speech as a full path |
 
