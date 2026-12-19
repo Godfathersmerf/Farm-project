@@ -49,6 +49,8 @@ func snapshot() -> Dictionary:
 	s["field.tiles"] = tiles
 	s["field.planted"] = planted
 	s["field.ready"] = ready
+	for extra in Hooks.call_all("story_facts"):  # feature systems (e.g. quests: "quest.cook" = chapters done)
+		s.merge(extra, true)
 	return s
 
 

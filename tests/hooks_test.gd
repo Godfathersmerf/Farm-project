@@ -21,7 +21,7 @@ func _run() -> void:
 	game.end_day(false)
 	check(got.has("shipped") and got.has("day_started"), "shipped and day_started fire")
 	var H = load("res://scripts/hooks.gd")
-	check(H.script_of("quests") == null, "missing system file is skipped")
+	check(H.script_of("no_such_system") == null, "missing system file is skipped")
 	H.state("cooking")["x"] = 1
 	game.save_game()
 	game.new_game()

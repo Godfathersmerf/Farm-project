@@ -267,6 +267,7 @@ func _menu(id: String, text: String) -> void:
 	var crops := Game.giftable(Cast.FOLK[id]["gifts"])  # crops, wood, and fish if they have a "fish" reaction
 	if not crops.is_empty() and SpeechSkill.can_gift(Game.folk[id]):
 		ch.append({"label": "Give a gift", "fn": func(): _gift_menu(id, crops)})
+	ch.append_array(Hooks.talk_choices(id))  # feature systems (quests...)
 	ch.append({"label": "Goodbye", "esc": true, "fn": func():
 		brains[id].end_conversation()
 		talking = ""
