@@ -24,6 +24,7 @@ Each skill leads exactly one job. Jobs own the systems the skill trees have no r
 - Job XP from: cooking a dish, a new recipe, catering an event
 - Possible mentor: Mira (baker)
 - Top perk idea: Crew Kitchen (meals buff the whole crew)
+- Cooking minigame idea (rhythm cutting, heat on/off): [../ideas/cooking-minigame.md](../ideas/cooking-minigame.md)
 
 ### Delver (lead: Exploration)
 - Farming: lantern oil from sunflowers lights dark floors
