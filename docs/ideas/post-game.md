@@ -46,6 +46,9 @@ Unlock: both jobs' finales. These reward mixing paths.
 Unlock: all four finales + every rebuild project done.
 **Willowbrook's day**: a festival the whole town throws for you. The closest thing to an ending; you can keep playing after.
 
+## Named bounties
+Late and post-game named bounties follow these same rules. See [bounties.md](bounties.md).
+
 ## Maybe later
 - Skill secrets: one hidden quest per skill at level 20 (e.g. Farming 20: "the oldest seed").
 - Friendship quests: a villager at max friendship asks you for something personal.

@@ -39,6 +39,7 @@ Last updated: 2026-12-19
 | Quest tracker (`scripts/quests.gd`) | Not started | [job-quests.md](job-quests.md) |
 | Town rebuild goal | Idea: projects voted on by the mayor | [systems-overview.md](systems-overview.md) |
 | Hidden post-game quests | Idea | [../ideas/post-game.md](../ideas/post-game.md) |
+| Bounties: event-triggered town bounties + named bounties | Idea | [../ideas/bounties.md](../ideas/bounties.md) |
 | Subclasses within skills | Idea | [../ideas/subclasses.md](../ideas/subclasses.md) |
 | Crew, expeditions, spies (old Captain job) | Parked | [../ideas/crew-and-expeditions.md](../ideas/crew-and-expeditions.md) |
 
@@ -53,6 +54,7 @@ Last updated: 2026-12-19
 | 2026-12-19 | Everyone can auto-cook up to silver; the Cook job comes mid-to-late game |
 | 2026-12-19 | Jobs grow through 5-chapter quest lines, not job levels or perks |
 | 2026-12-19 | Post-game is hidden, written quests (mastery, pairs, a last one), not random tasks |
+| 2026-12-19 | Bounties added as an idea: triggered by real events, named bounties written once |
 
 ## Open decisions
 - Skill tree capstones unlock at different levels (Combat 8, Farming and Exploration 10, Speech 12). Align them?
@@ -85,4 +87,4 @@ Last updated: 2026-12-19
 | [jobs.md](jobs.md) | The four jobs and what each takes from each skill |
 | [job-quests.md](job-quests.md) | Quest line summary: chapters, gates, rewards |
 | [quests/](quests/) | Full chapter drafts and a blank template |
-| [../ideas/](../ideas/) | Ideas: speechcraft, subclasses, cooking minigame, post-game, crew (parked) |
+| [../ideas/](../ideas/) | Ideas: speechcraft, subclasses, cooking minigame, post-game, bounties, crew (parked) |
