@@ -1,6 +1,6 @@
 # Bounties
 
-Status: idea (2026-12-19). A town board where villagers post problems that need a hand, mostly a fighting one.
+Status: built (2026-12-19, `scripts/bounties.gd`; see "As built" at the end). A town board where villagers post problems that need a hand, mostly a fighting one.
 
 ## Why
 - Combat has no structured goals today beyond the mine. Bounties give a Combat player a reason to fight that ends in a person.
@@ -55,3 +55,18 @@ hidden, found through villagers, finite.
 - Who owns the board before anyone is mayor? (Suggest: Wren pins notes up at the post office.)
 - Do town bounties expire, or wait? (Suggest: wait, unless the problem goes away on its own, like crows after harvest.)
 - Can a villager post a bounty you've already fixed? (Game code should check the fact is still true.)
+
+## As built (`scripts/bounties.gd`)
+- The town notice board (areas.gd kind `board`, `"system": "bounties"`) lists bounties: who, why, reward, progress.
+  Take one ("I'll handle it"), turn it in at the board or by talking to whoever posted it. Max 3 up, named included.
+- Town bounties (game code checks the fact each night; the villager posts after `patience` days):
+  crows (Juniper; 3+ seedlings, no scarecrow flag; real Crow monsters appear on the farm; leave after harvest),
+  forest slimes (Wren; no forest monster beaten for 3 days), a floor gone wild (Bram; a floor you've visited,
+  untouched for 7 days), firewood (Mira; a rainy morning, bring 5 wood), Bram's lucky coin (once; bring an old coin).
+  Rewards: gold, friendship with the poster, Combat XP (Exploration XP for fetches). Cooldowns stop repeats.
+- Named, once each: the Slime King (Bram's hint when you reach floor 3) and Old Gloop (Wren's rumor at Combat 6;
+  a big slime on the forest path). Done: trophy line on the board, a memory for the poster, a good rumor.
+- Posting (`town_board`, also `brokering` since Politician ch4 asks you to post one): pin up a villager's current
+  trouble before they do. A posted bounty nobody takes is answered by a villager after 3 days (still `bounty_done`).
+- Events: `bounty_posted {id, by, for}`, `bounty_done {id, by, for}` (by = "player" or a villager id).
+- Debug: `bounties`, `bounty <id>`, `bdone <id>`, `named [id]`. Tests: `tests/bounties_test.gd`.

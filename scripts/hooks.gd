@@ -28,7 +28,8 @@ const SYSTEMS := {
 ##   rock_broken {area, ore}        monster_defeated {kind, area, boss}
 ##   day_started {day, season}      shipped {item, n}            (one per item kind at day end)
 const EVENTS := ["area_entered", "talked", "gift", "harvested", "fish_caught", "tree_felled",
-	"rock_broken", "monster_defeated", "day_started", "shipped"]
+	"rock_broken", "monster_defeated", "day_started", "shipped",
+	"bounty_posted", "bounty_done"]  # bounties.gd: {id, by, for}; by = "player" or a villager id
 
 static var _scripts := {}
 
