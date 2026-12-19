@@ -394,7 +394,7 @@ func _test_politician() -> void:
 	Q._check()
 	check(H.unlocked("town_board"), "post, finish, settle: town board")
 	check(" ".join(PackedStringArray(Q.gate_problems("politician", 5))).contains("approval"), "election needs approval 50")
-	game.notify("approval_changed", {"value": 62})
+	load("res://scripts/social.gd").set_approval(62.0)  # social.gd owns approval once merged (fires approval_changed)
 	check(Q.available("politician") == 5, "approval 62: Wren offers the election")
 	Q.start("politician", 5)
 	for who in ["juniper", "mira", "bram", "wren"]:
