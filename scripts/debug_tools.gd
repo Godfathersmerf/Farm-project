@@ -178,6 +178,7 @@ func run(line: String) -> String:
 	var a := line.strip_edges().split(" ", false)
 	if a.is_empty():
 		return ""
+	_close_after = false  # set again below by commands that close the console (sleep, beat)
 	var cmd := a[0].to_lower()
 	var args := a.slice(1)
 	match cmd:
@@ -252,20 +253,34 @@ func room() -> String:
 	if main.world.area == ROOM:
 		var b: Array = _back if not _back.is_empty() else ["farm", ARRIVE["farm"], "down"]
 		_back = []
-		main.go_to_area(b[0], b[1], b[2])
+		_go(b[0], b[1], b[2])
 		return "Back to %s." % Areas.NAMES[b[0]]
 	_back = [main.world.area, main.player.tile, main.player.dir]
 	_go(ROOM, ROOM_SPAWN)
 	return "In the debug room. Walk up to a station and press E. F9 to go back."
 
 
-func _go(area: String, at: Vector2i) -> void:
-	if area == ROOM:  # not a real place: don't count it as a new area for Exploration XP
-		var seen: Array = Skills.data("exploration").get("seen_areas", ["farm"])
-		if not seen.has(ROOM):
-			seen.append(ROOM)
-		Skills.data("exploration")["seen_areas"] = seen
-	main.go_to_area(area, at, "down")
+## Change area. Trips into or out of the room aren't real travel: Exploration XP, player XP
+## and the "places seen" list are put back as they were, so they don't count.
+func _go(area: String, at: Vector2i, facing := "down") -> void:
+	if area != ROOM and main.world.area != ROOM:
+		main.go_to_area(area, at, facing)
+		return
+	var s := Skills.st()
+	var sk: Dictionary = s["skills"]["exploration"]
+	var d := Skills.data("exploration")
+	var keep := [s["xp"], s["level"], s["sp"], s["points"]["exploration"], sk["xp"], sk["level"], s["news"].size(),
+		d.get("seen_areas", ["farm"]).duplicate()]
+	main.go_to_area(area, at, facing)
+	s["xp"] = keep[0]
+	s["level"] = keep[1]
+	s["sp"] = keep[2]
+	s["points"]["exploration"] = keep[3]
+	sk["xp"] = keep[4]
+	sk["level"] = keep[5]
+	s["news"].resize(keep[6])
+	d["seen_areas"] = keep[7]
+	Game.changed.emit()
 
 
 func _tp(args: PackedStringArray) -> String:
@@ -274,8 +289,15 @@ func _tp(args: PackedStringArray) -> String:
 	var at: Vector2i = ARRIVE.get(args[0], Vector2i(2, 2))
 	if args.size() >= 3:
 		at = Vector2i(int(args[1]), int(args[2]))
+		var sz := Areas.size_of(args[0])
+		if at.x < 0 or at.y < 0 or at.x >= sz.x or at.y >= sz.y:
+			return "%s is off the %s map (0-%d, 0-%d)." % [at, args[0], sz.x - 1, sz.y - 1]
+		if main.world.SOLID.contains(main.world.tile_in(args[0], at)) or not Areas.exit_at(args[0], at).is_empty():
+			return "Can't stand on %s in %s (wall, water, object or exit)." % [at, args[0]]
 	if args[0] != ROOM and main.world.area == ROOM:
 		_back = []
+	elif args[0] == ROOM and main.world.area != ROOM:
+		_back = [main.world.area, main.player.tile, main.player.dir]
 	_go(args[0], at)
 	return "Went to %s at %s." % [args[0], at]
 
@@ -307,9 +329,9 @@ func _give(args: PackedStringArray) -> String:
 	var ids: PackedStringArray = all_items() if args[0] == "all" else PackedStringArray([args[0]])
 	for id in ids:
 		if Fishing.FISH.has(id):
-			Game.fishing["bag"][id] = int(Game.fishing["bag"].get(id, 0)) + n
+			Game.fishing["bag"][id] = maxi(0, int(Game.fishing["bag"].get(id, 0)) + n)
 		elif all_items().has(id):
-			Game.inv[id] = int(Game.inv.get(id, 0)) + n
+			Game.inv[id] = maxi(0, int(Game.inv.get(id, 0)) + n)
 		else:
 			return "No item '%s'. Type items for the list." % id
 	Game.rebuild_slots()
@@ -410,6 +432,8 @@ func _perk(args: PackedStringArray) -> String:
 		return "perk <id|all> [skill]. Type perks for ids."
 	if args[0] == "all":
 		var ks: Array = Skills.SKILLS if args.size() < 2 else [_skill_arg(args[1])]
+		if ks[0] == "":
+			return "No skill '%s'. Skills: %s" % [args[1], ", ".join(Skills.SKILLS)]
 		var n := 0
 		for k in ks:
 			for p in Skills.tree(k):
@@ -562,9 +586,9 @@ func use_station(obj: Dictionary) -> void:
 			["Wood x50", "give wood 50"], ["Ore and finds x20", "@ores"], ["Every fish x5", "@fish"],
 			["Every seed x20", "@seeds"]])
 		"time": _menu("Clock lamp", "It's %s, %s, day %d (%s)." % [Game.fmt_time(), Game.season_name(), Game.day, Game.weather_word()],
-			[["6 AM", "time 6"], ["Noon", "time 12"], ["6 PM", "time 18"], ["Midnight", "time 24"],
+			[["6 AM", "time 6"], ["Noon", "time 12"], ["6 PM", "time 18"], ["Toggle rain", "rain"],
 			["Sleep (next day)", "sleep"], ["Spring", "season spring"], ["Summer", "season summer"],
-			["Fall", "season fall"], ["Winter", "season winter"], ["Toggle rain", "rain"]])
+			["Fall", "season fall"], ["Winter", "season winter"]], false, func(): use_station(obj))
 		"people": _people_menu()
 		"story": _story_menu(0)
 		"monsters": _menu("Monster barrel", "Something rattles inside. Spawns near you, in this room.",
@@ -583,7 +607,8 @@ func use_station(obj: Dictionary) -> void:
 
 ## A dialog whose buttons run commands. It reopens after each one, so you can click again.
 ## A command starting with @ is a shortcut handled here. leave: close after running (travel).
-func _menu(title: String, text: String, items: Array, leave := false) -> void:
+## reopen: rebuilds the menu after a button (for menus that show numbers); default reopens it as is.
+func _menu(title: String, text: String, items: Array, leave := false, reopen := Callable()) -> void:
 	var ch := []
 	for it in items:
 		var cmd: String = it[1]
@@ -593,10 +618,14 @@ func _menu(title: String, text: String, items: Array, leave := false) -> void:
 				_close_after = false
 				if main.hud.choice_count() > 0 and main.hud._dlg_title.text == title:
 					main.hud.close_dialog()
-				main.hud.toast(out)
+				if out != "":
+					main.hud.toast(out)
 				return
 			main.hud.toast(out)
-			_menu(title, text, items, leave)})
+			if reopen.is_valid():
+				reopen.call()
+			else:
+				_menu(title, text, items, leave)})
 	ch.append({"label": "Close", "fn": main.hud.close_dialog, "esc": true})
 	main.hud.show_dialog({"title": title, "text": text, "choices": ch})
 
@@ -606,6 +635,7 @@ func _shortcut(cmd: String) -> String:
 		"@skills":
 			main.hud.close_dialog()
 			main.hud.toggle_skills()
+			_close_after = true  # leave the skills screen showing; don't reopen the menu over it
 			return ""
 		"@ores":
 			for g in Mine.ITEMS:
@@ -643,14 +673,14 @@ func _one_skill_menu(k: String) -> void:
 		"Set the level, add XP, or learn this tree's perks.",
 		[["+1 level", "level %s %d" % [k, lv + 1]], ["Level 5", "level %s 5" % k], ["Level 10", "level %s 10" % k],
 		["Level 20", "level %s 20" % k], ["Back to 1", "level %s 1" % k], ["+50 XP", "xp %s 50" % k],
-		["+5 points", "points %s 5" % k], ["Learn this tree", "perk all %s" % k]])
+		["+5 points", "points %s 5" % k], ["Learn this tree", "perk all %s" % k]], false, func(): _one_skill_menu(k))
 
 
 func _people_menu() -> void:
 	var items := [["Everyone +20", "friend all 20"], ["Everyone to max", "friend all 100"], ["Everyone -20", "friend all -20"]]
 	for id in villagers():
 		items.append(["%s +20 (%d)" % [Cast.display_name(id), Game.memory_of(id).friendship], "friend %s 20" % id])
-	_menu("Friendship bench", "Change how villagers feel about you (0-100).", items)
+	_menu("Friendship bench", "Change how villagers feel about you (0-100).", items, false, _people_menu)
 
 
 func _story_menu(page: int) -> void:

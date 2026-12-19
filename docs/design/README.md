@@ -37,6 +37,8 @@ Last updated: 2026-12-19
 | Cooking minigame (rhythm cuts, heat on/off) | Idea | [../ideas/cooking-minigame.md](../ideas/cooking-minigame.md) |
 | Approval and rumor tone (new systems for Politician) | Draft | [jobs.md](jobs.md) |
 | Quest tracker (`scripts/quests.gd`) | Not started | [job-quests.md](job-quests.md) |
+| Debug console and debug room | Built (debug builds only) | [../DEBUG.md](../DEBUG.md) |
+| Pacing simulator (`tests/sim.gd`) | Built | [pacing-findings.md](pacing-findings.md) |
 | Town rebuild goal | Idea: projects voted on by the mayor | [systems-overview.md](systems-overview.md) |
 | Hidden post-game quests | Idea | [../ideas/post-game.md](../ideas/post-game.md) |
 | Bounties: event-triggered town bounties + named bounties | Idea | [../ideas/bounties.md](../ideas/bounties.md) |
@@ -55,6 +57,7 @@ Last updated: 2026-12-19
 | 2026-12-19 | Jobs grow through 5-chapter quest lines, not job levels or perks |
 | 2026-12-19 | Post-game is hidden, written quests (mastery, pairs, a last one), not random tasks |
 | 2026-12-19 | Bounties added as an idea: triggered by real events, named bounties written once |
+| 2026-12-19 | Debug console, debug room and pacing simulator built (branch `debug-room`) |
 
 ## Open decisions
 - Skill tree capstones unlock at different levels (Combat 8, Farming and Exploration 10, Speech 12). Align them?
@@ -67,6 +70,8 @@ Last updated: 2026-12-19
 - Smith's finale needs rare bars from the Delver's deep floor; a Smith-only player needs another source.
 - Combat's Bodyguard idea depends on the parked crew.
 - The Cook job needs something only it can do beyond gold dishes.
+- Balance from the simulator: the 1,500 g goal is trivial, Light Cast breaks fishing, classes earn very different amounts,
+  and friendship maxes by day 9, too fast for an election gate. See [pacing-findings.md](pacing-findings.md).
 
 ## Next steps
 1. Build the quest tracker: chapters as data, objectives checked by game code, saved progress, a quest log screen.

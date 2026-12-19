@@ -9,6 +9,7 @@ These pages are for whoever builds the game next, person or AI.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | You need to know how the code fits together, and where a change goes |
 | [SYSTEMS.md](SYSTEMS.md) | You're changing a gameplay system (farming, time, villagers, gossip, story, AI) |
 | [RUN_AND_TEST.md](RUN_AND_TEST.md) | You want to run the game or the tests, headless or in the editor |
+| [DEBUG.md](DEBUG.md) | You want to try systems fast: the debug console (`) and debug room (F9) |
 | [HISTORY.md](HISTORY.md) | You want to know what was built, when, and by which work stream |
 | [FEATURE_WORKFLOW.md](FEATURE_WORKFLOW.md) | You're building a feature in a separate thread to be merged later |
 | [SKILLS.md](SKILLS.md) | You're adding perks, XP or a skill tree (levels, SP, perk data format, API) |

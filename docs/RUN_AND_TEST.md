@@ -27,6 +27,8 @@ Each suite prints PASS/FAIL lines and ends with `ALL PASSED` (or the expected ou
 Feature suites: `skills_test.gd` (levels, SP, perks, skills screen), `roll_test.gd` (chibi sheets + dodge roll), `seasons_test.gd`, `wood_test.gd`, `fishing_test.gd`, and `integration_test.gd`
 (the features together: tool keys, winter, gifts, story facts). Run the integration suite after every merge.
 
+Debug tools: `tests/debug_test.gd` (console commands and the debug room). Pacing simulator: `tests/sim.gd`, see DEBUG.md.
+
 Known flake: random rain can make "dry crop does not grow" fail occasionally.
 
 ## Screenshots
