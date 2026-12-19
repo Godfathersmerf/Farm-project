@@ -455,7 +455,10 @@ func _test_save_and_misc() -> void:
 	game.delete_save()
 	dbg.run("save")
 	check(FileAccess.file_exists(game.SAVE_PATH), "save writes the save file")
-	check(dbg.run("help").split("\n").size() == dbg.HELP.size(), "help lists every command")
+	var extra := 0
+	for rows in load("res://scripts/hooks.gd").call_all("debug_help"):  # feature systems' commands (hooks.gd)
+		extra += (rows as Array).size()
+	check(dbg.run("help").split("\n").size() == dbg.HELP.size() + extra, "help lists every command")
 	check(dbg.run("help gold").contains("add gold"), "help gold shows the gold command")
 	check(dbg.run("status").contains("Day %d" % game.day), "status shows the day")
 	check(dbg.run("flurb").contains("Unknown"), "unknown command says so")

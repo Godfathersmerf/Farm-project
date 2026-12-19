@@ -637,6 +637,7 @@ func _talk_menu(text: String, _first := false) -> void:
 	var crops := Game.giftable(gifts)
 	if not crops.is_empty() and SpeechSkill.can_gift(Game.npc):
 		ch.append({"label": "Give a gift", "fn": func(): _gift_menu(crops)})
+	ch.append_array(Hooks.talk_choices("juniper"))  # feature systems (quests...)
 	ch.append({"label": "Goodbye", "esc": true, "fn": func():
 		brain.end_conversation()
 		hud.close_dialog()})

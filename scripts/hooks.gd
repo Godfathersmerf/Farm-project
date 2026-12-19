@@ -9,6 +9,8 @@
 ##   new_state() -> Dictionary               this system's saved state, kept in Game.ext[id] (JSON-friendly)
 ##   debug_command(cmd, args) -> String      a debug console command; "" if not yours (debug_tools.gd)
 ##   debug_help() -> Array                   [[usage, what it does], ...] for the console's help
+##   talk_choices(who) -> Array              extra choices [{label, fn}] in a villager's talk menu (Hooks.talk_choices)
+##   story_facts() -> Dictionary             extra facts for story beat conditions (farm_story_world.gd snapshot)
 ## Saved state: Hooks.state("cooking") returns Game.ext["cooking"], made from new_state() on first use.
 class_name Hooks
 extends RefCounted
@@ -28,7 +30,8 @@ const SYSTEMS := {
 ##   rock_broken {area, ore}        monster_defeated {kind, area, boss}
 ##   day_started {day, season}      shipped {item, n}            (one per item kind at day end)
 const EVENTS := ["area_entered", "talked", "gift", "harvested", "fish_caught", "tree_felled",
-	"rock_broken", "monster_defeated", "day_started", "shipped"]
+	"rock_broken", "monster_defeated", "day_started", "shipped",
+	"unlocked", "chapter_done", "line_done", "fact_learned"]  # quests: unlocked {id}, chapter_done {line, n}, line_done {line}, fact_learned {who, kind}
 
 static var _scripts := {}
 
@@ -82,6 +85,14 @@ static func input(main: Node, event: InputEvent) -> bool:
 static func use_object(main: Node, obj: Dictionary, slot: Dictionary) -> bool:
 	var s := script_of(String(obj.get("system", "")))
 	return _has(s, "use_object") and bool(s.callv("use_object", [main, obj, slot]))
+
+
+## Extra talk-menu choices from every system for this villager (main._talk_menu, townsfolk._menu).
+static func talk_choices(who: String) -> Array:
+	var out := []
+	for r in call_all("talk_choices", [who]):
+		out.append_array(r)
+	return out
 
 
 static func overnight() -> void:
