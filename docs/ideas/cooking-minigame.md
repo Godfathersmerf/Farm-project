@@ -2,6 +2,11 @@
 
 Status: idea. Belongs to the Cook job ([../design/jobs.md](../design/jobs.md)).
 
+## Decided (2026-12-19)
+- **Anyone can cook from early game, with no minigame.** Auto-cook, quality capped at silver.
+- **The minigame is the Cook job's thing, and the Cook job comes mid-to-late game** (tentative).
+  Playing it is how you get gold dishes. It's never required.
+
 ## Flow
 Pick a recipe -> **prep** each ingredient -> **cook** -> dish comes out with a quality (normal / silver / gold).
 
@@ -50,7 +55,7 @@ Fewer checks and more forgiveness, plus a few cross-skill hooks.
 | Thermometer | warning flash before you scorch |
 | Rescue | once per dish, a scorch counts as a miss instead |
 | Batch Cooking | cook 2-3 portions in one run |
-| Muscle Memory | skip the minigame for a recipe you've made gold 3 times; it comes out silver |
+| Muscle Memory | auto-cook comes out gold for a recipe you've made gold 3 times |
 | Mise en Place | a perfect prep streak widens the heat band |
 
 Cross-skill hooks:
@@ -60,7 +65,7 @@ Cross-skill hooks:
 - Speech: villager requests name a cut or method; matching it gives extra hearts.
 
 ## Risks
-- Repetition: a minigame you do 10 times a day gets old (why many farm games skip it). Muscle Memory and
-  Batch Cooking exist to fix this; consider making auto-cook available without a perk at silver-capped quality.
+- Repetition: a minigame you do 10 times a day gets old (why many farm games skip it). Fixed by silver-capped
+  auto-cook for everyone (decided above). Muscle Memory now only lifts that cap to gold for mastered recipes.
 - Touch timing: rhythm on phones has input lag. Windows need to be wider on touch, or calibrated.
-- Fit with the Cook map: Home Cooking (L1) unlocks the minigame; these perks fill the other grid slots.
+- Fit with the Cook map: the job (and the minigame) unlocks mid-game; these perks fill the other grid slots.

@@ -17,6 +17,8 @@ Each skill leads exactly one job. Jobs own the systems the skill trees have no r
 ## The four jobs
 
 ### Cook (lead: Farming)
+Timing: mid-to-late game (tentative). Before that, anyone can auto-cook at up to silver quality;
+the Cook job adds the minigame and gold dishes.
 - Farming: crops are ingredients; better crops make better dishes
 - Exploration: fish and foraged finds go in recipes
 - Combat: meals heal and buff you in the mine
@@ -54,6 +56,7 @@ Each skill leads exactly one job. Jobs own the systems the skill trees have no r
 
 ## How jobs work (proposal)
 - **Unlock:** level 3 in the job's lead skill, then meet its mentor (a story beat or favor). Hidden until then.
+  Exception (tentative): Cook unlocks mid-game, at Farming 6.
 - **Any path stays playable alone:** a one-skill player can always take the job their skill leads.
   The other three elements are bonuses, not requirements.
 - **Job levels:** 1 to 10 for now; raise the cap later as content grows. Same curve as skills (20 x L XP).
