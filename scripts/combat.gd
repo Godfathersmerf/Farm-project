@@ -32,7 +32,7 @@ static func roll_damage(base: float, rng: RandomNumberGenerator = null) -> Dicti
 	var r := rng.randf() if rng else randf()
 	var crit := CombatSkill.primed_crit or r < CombatSkill.stat("crit_chance")
 	CombatSkill.primed_crit = false
-	var d := base * CombatSkill.stat("damage_mult")
+	var d := base * CombatSkill.stat("damage_mult") * Smithing.weapon_mult()  # upgraded weapon (smithing.gd)
 	if c["finisher"]:
 		d *= CombatSkill.stat("finisher_mult")
 	if crit:

@@ -54,7 +54,7 @@ static func chop(area: String, c: Vector2i) -> Dictionary:
 	if not Game.spend(ExplorationSkill.chop_energy(ENERGY)):
 		return out
 	var h := hits(area, c) + 1
-	var swings := ExplorationSkill.chop_swings(SWINGS)
+	var swings := Smithing.axe_swings(ExplorationSkill.chop_swings(SWINGS))  # upgraded axe (smithing.gd)
 	ExplorationSkill.on_swing(h >= swings)
 	if h < swings:
 		Game.trees[k] = {"hits": h}

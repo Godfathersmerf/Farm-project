@@ -89,7 +89,7 @@ static func swing(area: String, c: Vector2i, rng: RandomNumberGenerator = null) 
 	if not g.spend(PICK_ENERGY):
 		return out
 	var h := hits(area, c) + 1
-	var need := rock_hp(area, ch)
+	var need := Smithing.pick_hits(rock_hp(area, ch))  # upgraded pickaxe (smithing.gd)
 	ExplorationSkill.gain(1, "mining")
 	if h < need:
 		_rocks()[key(area, c)] = {"hits": h}
