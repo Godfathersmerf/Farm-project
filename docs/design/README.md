@@ -14,6 +14,7 @@ Each page marks every item:
 | [classes/exploration.md](classes/exploration.md) | Exploration: the finder |
 | [classes/combat.md](classes/combat.md) | Combat: the key and the shield |
 | [classes/speech.md](classes/speech.md) | Speech: town life, and the multiplier |
+| [jobs.md](jobs.md) | Jobs: hybrid paths that mix all four skills and own the leftover systems |
 | [../ideas/speechcraft-path.md](../ideas/speechcraft-path.md) | The raw idea behind Speech as a full path |
 
 Perks go in the format in [../SKILL_TREE_TEMPLATE.md](../SKILL_TREE_TEMPLATE.md); the framework is [../SKILLS.md](../SKILLS.md).

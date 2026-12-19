@@ -41,12 +41,12 @@ Any single path must be playable alone. Mixing paths makes each stronger.
 |---|---|---|---|
 | Wood chopping | Exploration | built | wood as gifts (built) |
 | Fishing | Exploration | built | fish as gifts (built) |
-| Old Mine, pickaxe | (none yet) | mine built, no tree owns its perks | none |
-| Mining perks | Exploration | proposal | none |
+| Old Mine, pickaxe, mining perks | Delver job | mine built; job proposal | sell maps, rumors |
 | Monsters, combat | Combat | built (mine monsters, straw dummy) | none |
-| Blacksmith | Combat | proposal | smith trust lowers prices |
-| Bounty board | Combat | proposal | notary favor opens the top tier |
-| Crew | Exploration hires 1 guide; Speech recruits trusted crew | proposal | core Speech reward |
+| Blacksmith, sprinklers, tool upgrades | Smith job | proposal | villager orders |
+| Bounty board | Captain job | proposal | villager requests |
+| Cooking, meals | Cook job | proposal | catering, gifts |
+| Crew, expeditions | Captain job | proposal | recruiting trusted villagers |
 
 ## Problems
 | Problem | Status |
@@ -54,7 +54,7 @@ Any single path must be playable alone. Mixing paths makes each stronger.
 | Capstones unlock at different levels (Combat 8, Farming/Exploration 10, Speech 12) | Open. Proposal: all trees use rows 1 / 3 / 6 / 10, the template default |
 | Farming and Speech have one capstone; the others have three | Open. Proposal: three each (see class pages) |
 | Exploration needs a crew mid-game, but recruiting is a late Speech reward | Proposal: paid guide from Exploration row 2; Speech recruits one trusted member at row 2 and a full crew at row 3 |
-| Mine, blacksmith, bounty board have no owner | Proposal: see table above |
+| Mine, blacksmith, bounty board, cooking, crew have no owner | Proposal: four jobs, see [jobs.md](jobs.md) |
 | Town rebuild goal not designed | Open, see below |
 
 ## Town rebuild goal (open)

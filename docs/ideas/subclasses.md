@@ -28,6 +28,9 @@ Names are placeholders. Column themes are read from the perks in `scripts/skills
 
 Recommendation if picked up: start at 1, try 2 once the trees settle, avoid 3 unless one skill clearly outgrows its grid.
 
+Update: the right-hand column (Delver, Cook, Guardian/Smith, Mediator/Captain) became the four jobs in
+[../design/jobs.md](../design/jobs.md), so subclasses only need to cover the three built columns.
+
 ## What it might fix
 - **Room for new systems:** the right column is where Delver, Cook, Guardian and Mediator would go. With 12 slots,
   adding one means a 4th column or splitting a skill (e.g. Exploration into Outdoors and Delving).
