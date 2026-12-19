@@ -90,6 +90,7 @@ func _ready() -> void:
 	fishing_game = preload("res://scripts/fishing_minigame.gd").new()
 	add_child(fishing_game)
 	fishing_game.finished.connect(_on_fish_done)
+	Hooks.attach(self)  # feature systems (hooks.gd)
 	if DebugTools.enabled():
 		debug = DebugTools.new()
 		debug.main = self
@@ -207,6 +208,7 @@ func go_to_area(a: String, at: Vector2i, facing := "down") -> void:
 	if new_area:
 		world.set_area(a)
 		ExplorationSkill.on_area_entered(a)
+		Game.notify("area_entered", {"area": a})
 	player.place(at, facing)
 	if new_area:
 		monsters.area_changed(a)  # after placing the player, so nothing spawns on top of them
@@ -257,10 +259,12 @@ func _update_night() -> void:
 # ---------- input ----------
 
 func _unhandled_input(event: InputEvent) -> void:
+	if debug and debug.is_open():
+		return
+	if Hooks.input(self, event):  # feature systems (hooks.gd)
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var k: int = event.physical_keycode
-		if debug and debug.is_open():
-			return
 		if k == KEY_F2:
 			_cycle_ai()
 			return
@@ -424,6 +428,8 @@ func _slot_index(id: String) -> int:
 
 ## Town objects: buildings, the fountain and well (fill the can), the notice board.
 func _use_object(obj: Dictionary, slot: Dictionary) -> void:
+	if obj.has("system") and Hooks.use_object(self, obj, slot):  # feature systems (hooks.gd)
+		return
 	match obj.get("use", ""):
 		"water":
 			if slot["id"] == "rod":
@@ -475,6 +481,7 @@ func _use_on_field(c: Vector2i, slot: Dictionary) -> void:
 	if f != null and Game.crop_ready(f):
 		Game.inv[f["crop"]] += 1
 		var bonus := FarmingSkill.on_harvest(f["crop"])  # farming XP + harvest perks
+		Game.notify("harvested", {"crop": f["crop"]})
 		hud.toast("Harvested a %s!" % Game.CROPS[f["crop"]]["name"].to_lower() + (" " + bonus if bonus != "" else ""))
 		f["crop"] = ""
 		f["age"] = 0
@@ -603,6 +610,7 @@ func _ai_line(prompt: String, fallback: String) -> String:
 
 
 func talk() -> void:
+	Game.notify("talked", {"who": "juniper"})
 	var first: bool = Game.npc["talked_day"] != Game.day
 	var met: bool = Game.npc["met"]
 	if first:
@@ -661,6 +669,7 @@ func _gift_menu(crops: Array) -> void:
 
 
 func _give(item: String) -> void:
+	Game.notify("gift", {"who": "juniper", "item": item})
 	var scripted := lines.gift(item)
 	var fact: String = Game.npc["log"][0]["text"]
 	_talk_menu(scripted)
@@ -921,6 +930,7 @@ func _on_fish_done(id: String, caught: bool, reason: String) -> void:
 		return
 	var f: Dictionary = Fishing.FISH[id]
 	var first := Fishing.add_catch(Game.fishing, id)
+	Game.notify("fish_caught", {"fish": id, "level": int(f["level"])})
 	ExplorationSkill.on_catch(int(f["level"]))
 	var where: String = Fishing.SPOT_NAMES[f["spot"]]
 	if int(Game.fishing["caught"].values().reduce(func(a, b): return a + b, 0)) == 1:

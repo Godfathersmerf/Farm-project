@@ -261,6 +261,7 @@ func defeat(m: Dictionary) -> void:
 	list.erase(m)
 	m["node"].queue_free()
 	var res: Dictionary = CombatSkill.on_defeat(m["kind"], k.get("boss", false))
+	Game.notify("monster_defeated", {"kind": m["kind"], "area": area, "boss": k.get("boss", false)})
 	var heal := int(round(float(res.get("heal", 0.0)) * 10.0))
 	if heal > 0:
 		Game.energy = mini(Game.max_energy, Game.energy + heal)

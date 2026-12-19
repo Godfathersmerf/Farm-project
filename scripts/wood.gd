@@ -67,6 +67,7 @@ static func chop(area: String, c: Vector2i) -> Dictionary:
 	Game.inv["wood"] = int(Game.inv.get("wood", 0)) + got
 	Game.stats["felled"] = int(Game.stats.get("felled", 0)) + 1
 	out["felled"] = true
+	Game.notify("tree_felled", {"area": area})
 	out["wood"] = got
 	out["msg"] = "Timber! You got %d wood. The stump will grow back in %d days." % [got, regrow]
 	var drop := ExplorationSkill.tree_drop()

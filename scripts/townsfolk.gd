@@ -240,6 +240,7 @@ func _ai_line(id: String, prompt: String, fallback: String) -> String:
 
 
 func talk(id: String) -> void:
+	Game.notify("talked", {"who": id})
 	talking = id
 	var w: Walker = walkers[id]
 	w.dir = OPPOSITE[main.player.dir]
@@ -291,6 +292,7 @@ func _gift_menu(id: String, crops: Array) -> void:
 
 
 func _give(id: String, item: String) -> void:
+	Game.notify("gift", {"who": id, "item": item})
 	var scripted := FolkLines.gift(id, item)
 	var fact: String = Game.folk[id]["log"][0]["text"]
 	_menu(id, scripted)

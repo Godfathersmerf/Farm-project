@@ -6,6 +6,8 @@ extends Node
 signal changed
 signal toast(text: String)
 signal day_ended(summary: Dictionary)
+## Game events for feature systems (quests, bounties...). Use notify(). Names: Hooks.EVENTS.
+signal event(name: String, data: Dictionary)
 
 const DAYS := 14
 const GOAL := 1500
@@ -96,6 +98,8 @@ var fishing: Dictionary
 var mine: Dictionary
 ## Player level, SP, use-based skills and learned perks (see skills.gd).
 var skills: Dictionary
+## Saved state of feature systems, one key per system (see hooks.gd: Hooks.state(id)).
+var ext: Dictionary
 
 var paused := false
 var _clock := 0.0
@@ -145,6 +149,7 @@ func new_game() -> void:
 	fishing = Fishing.new_state()
 	mine = Mine.new_state()
 	skills = Skills.new_state()
+	ext = {}
 	var story = get_node_or_null("/root/Story")
 	if story:
 		story.reset()
@@ -430,9 +435,11 @@ func end_day(passed_out: bool) -> void:
 	var earn := 0
 	var shipped := 0
 	var wood_shipped := 0
+	var sold_counts := {}
 	for k in bin:
 		var q: int = bin[k]
 		if q > 0:
+			sold_counts[k] = q
 			sold.append("%d %s" % [q, item_name(k).to_lower()])
 			earn += q * sell_price(k)
 			if CROPS.has(k):
@@ -503,8 +510,12 @@ func end_day(passed_out: bool) -> void:
 	if ended >= DAYS and not endless:
 		over = true
 	rebuild_slots()
+	Hooks.overnight()  # feature systems (hooks.gd)
 	save_game()
 	changed.emit()
+	for k in sold_counts:
+		notify("shipped", {"item": k, "n": sold_counts[k]})
+	notify("day_started", {"day": day, "season": season()})
 	day_ended.emit({"ended": ended, "passed_out": passed_out, "lost": lost, "earn": earn, "sold": sold,
 		"grew": grew, "dry": dry, "ready": ready, "over": over, "regrown": regrown, "wood_shipped": wood_shipped,
 		"new_season": season() if new_season else "", "withered": withered})
@@ -528,12 +539,18 @@ func wither_out_of_season() -> int:
 
 # ---------- saving ----------
 
+## Fire a game event for feature systems (quests, bounties...). Names: Hooks.EVENTS.
+func notify(name: String, data: Dictionary = {}) -> void:
+	event.emit(name, data)
+	Hooks.on_event(name, data)
+
+
 func save_game() -> void:
 	var d := {"v": SAVE_VERSION, "day": day, "minute": minute, "gold": gold, "energy": energy, "max_energy": max_energy,
 		"water": water, "max_water": max_water, "sel": sel, "inv": inv, "bin": bin, "field": field, "trees": trees, "rain": rain,
 		"shop_pumpkin": shop_pumpkin, "over": over, "endless": endless, "stats": stats, "npc": npc,
 		"juniper_memory": juniper_memory.to_dict(), "folk": folk, "rumors": rumors, "rumor_seq": rumor_seq, "told": told,
-		"folk_memory": _folk_memory_dict(), "fishing": fishing, "skills": skills, "mine": mine}
+		"folk_memory": _folk_memory_dict(), "fishing": fishing, "skills": skills, "mine": mine, "ext": ext}
 	var story = get_node_or_null("/root/Story")
 	if story:
 		d["story"] = story.to_dict()
@@ -586,6 +603,8 @@ func load_game() -> bool:
 	fishing = Fishing.state_from(d.get("fishing"))
 	mine = Mine.state_from(d.get("mine"))
 	skills = Skills.state_from(d.get("skills"))
+	var e = d.get("ext", {})
+	ext = e.duplicate(true) if typeof(e) == TYPE_DICTIONARY else {}
 	Skills.apply_stats()
 	var story = get_node_or_null("/root/Story")
 	if story:

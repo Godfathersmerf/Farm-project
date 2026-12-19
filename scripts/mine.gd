@@ -99,6 +99,7 @@ static func swing(area: String, c: Vector2i, rng: RandomNumberGenerator = null) 
 	_rocks()[key(area, c)] = {"broken": 1 if is_cave(area) else OUTSIDE_REGROW}
 	out["broke"] = true
 	out["loot"] = loot(area, ch, rng)
+	g.notify("rock_broken", {"area": area, "ore": ch == "R"})
 	var names: PackedStringArray = []
 	var rare := false
 	for id in out["loot"]:

@@ -227,12 +227,18 @@ func run(line: String) -> String:
 		"save":
 			Game.save_game()
 			return "Saved."
+	for r in Hooks.call_all("debug_command", [cmd, args]):  # feature systems add commands (hooks.gd)
+		if String(r) != "":
+			return String(r)
 	return "Unknown command '%s'. Type help." % cmd
 
 
 func _help(args: PackedStringArray) -> String:
 	var rows: PackedStringArray = []
-	for h in HELP:
+	var all := HELP.duplicate()
+	for extra in Hooks.call_all("debug_help"):  # each system returns [[usage, what], ...]
+		all.append_array(extra)
+	for h in all:
 		if args.is_empty() or String(h[0]).begins_with(args[0]):
 			rows.append("%-28s %s" % [h[0], h[1]])
 	return "\n".join(rows) if not rows.is_empty() else "No command '%s'." % args[0]
