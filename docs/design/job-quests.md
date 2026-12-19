@@ -21,6 +21,10 @@ Skill trees, skill XP and skill points stay as they are; jobs sit on top of them
 
 Skills: F = Farming, E = Exploration, C = Combat, S = Speech.
 
+Full chapter drafts (giver, hook, checkable objectives, rewards, flags): [quests/](quests/)
+([cook](quests/cook.md), [delver](quests/delver.md), [smith](quests/smith.md), [politician](quests/politician.md),
+blank [TEMPLATE](quests/TEMPLATE.md)). Hidden post-game quests: [../ideas/post-game.md](../ideas/post-game.md).
+
 ---
 
 ## Cook: The town kitchen

@@ -12,7 +12,7 @@ These pages are for whoever builds the game next, person or AI.
 | [HISTORY.md](HISTORY.md) | You want to know what was built, when, and by which work stream |
 | [FEATURE_WORKFLOW.md](FEATURE_WORKFLOW.md) | You're building a feature in a separate thread to be merged later |
 | [SKILLS.md](SKILLS.md) | You're adding perks, XP or a skill tree (levels, SP, perk data format, API) |
-| [design/README.md](design/README.md) | You want the target design for each class and how the four tie together |
+| [design/README.md](design/README.md) | You want the design status: what's decided, drafted, parked, and what's next |
 
 The one rule that runs through everything: **game code owns facts, the AI only writes words.**
 Money, items, friendship, quests and story outcomes are decided in GDScript. The local model
