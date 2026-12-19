@@ -67,6 +67,30 @@ Juniper's stall, 8 AM to 6 PM. Sells seeds and the big watering can.
 - Villagers at the same spot at the same time trade up to 2 rumors, at most 5 days old. Hearing one adds a fact to memory,
   so they bring it up next time, scripted or through the AI. All game code; the AI only reads the facts.
 
+## Social: the Politician's systems (`social.gd`, state in `Hooks.state("social")`)
+- **Rumor tone**: each rumor gets a tone (good / bad / neutral) and who it's about (`player` or a villager), kept by
+  rumor id in social's state (`Game.rumors` keeps its shape). News about the player is good unless it says they passed
+  out and the like (`BAD_WORDS`); a "polite thanks" gift is neutral; town happenings are neutral, about their villager.
+  Other systems: `start(source, news, news_you, tone)` or `set_tone(id, tone)`.
+- **Approval 0-100**: each night moves 10% of the way to a target: 50 x average friendship + 30 x town tone (each
+  villager's impression from the rumors about you they've heard, -1..1) + 5 per brokered favor (max 20); falls at 15%.
+  The sim's talker: ~32 on day 8, 50 on day 13, 74 on day 28 (friendship maxes on day 9). Fires `approval_changed`.
+  Shows small under the top bar once a Politician unlock is set.
+- **Working rumors** (`rumor_view`): G by a villager (or inside their talk menu) opens a word with them; G elsewhere shows
+  the rumors going around and who heard them. Spin a deed from today or yesterday (harvests, fish, trees, ore,
+  shipments, dishes, forge work, bounties, mine floors) into a rumor at them (`rumor_started`); mention good news or pass
+  on town news; set the record straight with someone carrying a bad rumor (whoever hears it from them gets the soft
+  version). Backfire (-5 approval and a bad rumor): telling one rumor to everyone in a day, or passing on news about a
+  friend (3+ hearts; they also lose 10 friendship).
+- **Social web** (`social_web`): one want per villager (`WANTS`), learned by asking at 2+ hearts (`learn_want`); the town
+  view lists wants, offers, and who's close to whom (3+ shared hours in the schedules, or a favor you brokered).
+- **Brokering** (`brokering`): introduce a villager who offers what another needs (you must know the want):
+  +6 friendship with both, +2 approval, a good rumor from each, `favor_brokered {a, b}`.
+- **Election**: `call_election()` schedules it for the season's end (Wren offers "Run for mayor" once `town_board` is set
+  and approval is 50+); `run_election()` votes now: each villager votes yes if 0.6 x friendship + 0.4 x tone >= 0.55;
+  a majority wins (`election {won, votes, yes, of}`), unlocks `mayor`, and everyone remembers it. Losing costs nothing;
+  you may run again next year (28 days).
+
 ## Story director (`addons/story_director/`, `story/beats.json`)
 - 15 hand-written beats with conditions (`day >= 2`, flags, items), choices and effects (gold, items, friendship, flags, facts, gossip).
 - Each morning: filter eligible beats; with AI, the model picks one by id (enum incl. `none`) and writes the opening text;

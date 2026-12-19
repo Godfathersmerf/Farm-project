@@ -27,8 +27,11 @@ const SYSTEMS := {
 ##   harvested {crop}               fish_caught {fish, level}    tree_felled {area}
 ##   rock_broken {area, ore}        monster_defeated {kind, area, boss}
 ##   day_started {day, season}      shipped {item, n}            (one per item kind at day end)
+## social.gd: rumor_started {id, tone}  approval_changed {value}  favor_brokered {a, b}
+##   election {won, votes: {id: bool}, yes, of}  want_learned {who}
 const EVENTS := ["area_entered", "talked", "gift", "harvested", "fish_caught", "tree_felled",
-	"rock_broken", "monster_defeated", "day_started", "shipped"]
+	"rock_broken", "monster_defeated", "day_started", "shipped",
+	"rumor_started", "approval_changed", "favor_brokered", "election", "want_learned"]
 
 static var _scripts := {}
 
