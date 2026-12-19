@@ -46,11 +46,11 @@ Until a system's quest is wired, the system must work in debug with the unlock s
 ## Workstreams
 | # | System | Script | Branch | Status |
 |---|---|---|---|---|
-| 1 | Quest tracker, quest log (J), the 4 quest lines as data | `quests.gd` | `feat/quests` | in progress |
+| 1 | Quest tracker, quest log (J), the 4 quest lines as data | `quests.gd` | `feat/quests` | merged |
 | 2 | Cooking: auto-cook (silver cap), recipes, buffs, minigame | `cooking.gd` | `feat/cooking` | in progress |
-| 3 | Social: rumor tone, approval, social web, brokering, election | `social.gd` | `feat/social` | in progress |
-| 4 | Bounties: town board, event bounties, named bounties | `bounties.gd` | `feat/bounties` | in progress |
-| 5 | Smithing: forge, smelting, tool upgrades, sprinklers, orders | `smithing.gd` | `feat/smithing` | in progress |
+| 3 | Social: rumor tone, approval, social web, brokering, election | `social.gd` | `feat/social` | merged |
+| 4 | Bounties: town board, event bounties, named bounties | `bounties.gd` | `feat/bounties` | merged |
+| 5 | Smithing: forge, smelting, tool upgrades, sprinklers, orders | `smithing.gd` | `feat/smithing` | merged |
 | 6 | Delving: lantern and dark floors, floor clearing, maps | `delving.gd` | `feat/delving` | in progress |
 | 7 | Balance: skill rows, capstones, Hearty Lunch, Light Cast, re-run sim | skill tree files | `feat/balance` | in progress |
 | 8 | Wire quest chapters to the systems, end to end | `quests.gd` data | after 1-6 merge | waiting |
@@ -59,3 +59,21 @@ Until a system's quest is wired, the system must work in debug with the unlock s
 ## Merge order
 balance, then quests, then each system as it lands. Every merge: all `tests/*_test.gd` suites pass, plus
 `tests/integration_test.gd`, and a quick `tests/sim.gd -- 14 all 1` to see pacing didn't jump.
+
+## Wiring notes for workstream 8 (collected from the builders' reports)
+Mismatches between quest data (quests.gd) and the systems as built. Fix these when wiring the chapters.
+- **Unlock order:** some chapters ask you to use the thing they unlock. Smith ch2 (make bars) needs `smelting`, ch4 (fill orders)
+  needs `order_board`, Politician ch4 (post a bounty) needs `town_board` (bounties.gd also accepts `brokering` as a stopgap,
+  `POST_UNLOCKS`). Fix: unlock at chapter *start* (a `grants` field), reward something else at the end.
+- **Names quests guessed:** dish ids `dish_fish_stew`, `dish_packed_lunch`; `catered` events `flower_festival`, `town_feast`,
+  `harvest_supper`; crafted items `lantern_oil`, `ironwork`. Match them to cooking.gd / delving.gd / smithing.gd.
+- **Floors:** Delver ch3's guarded floor is 5 and the bottom is `BOTTOM_FLOOR = 10` in quests.gd; match delving.gd's mapping.
+- **Not tracked yet:** sprinkler "watered overnight"; "deliver ironwork to the project" (no ironwork or rebuild project yet);
+  "settle a feud" needs a story beat setting `feud_settled`; Delver needs flags `rumor_hidden_floor`, `mine_secret_found`.
+- **Election overlap:** social.gd has Wren offer "Run for mayor" (town_board + approval >= 50); quests.gd has Wren offer
+  Politician ch5 (Speech 10 + approval >= 50). Make ch5 the only path, and have it call social's `call_election()`.
+- **Event shapes:** `election` is `{won, votes: {id: bool}, yes, of}`; `fact_learned {who, kind}` (quests) and
+  `want_learned {who}` (social) overlap; pick one.
+- **Keys:** J quest log (quests), G social "a word" (social; no touch button yet). Check cooking/delving keys don't clash.
+- **Approval pace:** ~50 by day 13 and ~74 by day 28 for a social player (social.gd `RISE`). Owner may want it faster.
+- **Smithing gaps:** Masterwork, armor, rebuild ironwork, bars in the HUD bag, shipping bars, tap-to-walk skips sprinkler placing.
