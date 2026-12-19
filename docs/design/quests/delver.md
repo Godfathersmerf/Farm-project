@@ -80,3 +80,5 @@ Done:       You climb out with the answer, and something worth bringing to town.
 Repeatable loop: new floors each season; map orders at Juniper's stall.
 Unlocks for post-game: delver_done.
 Open: what the mine's secret is.
+Note: a Slime King boss already sits on the bottom floor in code. Decide whether it's the chapter 3 guardian,
+the chapter 5 bottom, or a named bounty, and adjust floor numbers to match the built mine.

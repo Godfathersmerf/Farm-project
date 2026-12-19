@@ -31,6 +31,8 @@ Small, come back over time, each from a villager with a reason. Pay gold, friend
 ### Named bounties (written once, found through rumor)
 Unique creatures with a story. Each one is done once and leaves a mark: a trophy by the board,
 a villager who stops worrying, a place that opens up. They can use the `boss` flag that `monsters.gd` already has.
+Built already: the **Slime King** boss on the Old Mine's bottom floor (Bram remembers when you beat it).
+It's the natural first named bounty, or the guardian in the Delver quest line.
 
 | Tier | Unlock | Example |
 |---|---|---|
