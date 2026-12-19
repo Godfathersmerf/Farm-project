@@ -12,7 +12,7 @@ Each skill leads exactly one job. Jobs own the systems the skill trees have no r
 | Cook | Farming | cooking, meals, buffs, catering |
 | Delver | Exploration | Old Mine perks, pickaxe and ore, floor maps, camping, digging fossils and coins |
 | Smith | Combat | blacksmith, weapons and armor, tool upgrades, sprinklers |
-| Captain | Speech | crew, expeditions, spies, bounty board |
+| Politician | Speech | town gossip, approval, the town board, council votes (town rebuild) |
 
 ## The four jobs
 
@@ -45,14 +45,23 @@ the Cook job adds the minigame and gold dishes.
 - Possible mentor: Bram (boatwright), or a new villager
 - Top perk idea: Masterwork (a chance for an upgrade to roll a bonus)
 
-### Captain (lead: Speech)
-- Farming: rations keep the crew going on long trips
-- Exploration: plan expedition routes
-- Combat: take bounties; keep the crew alive
-- Speech: recruit trusted villagers, keep morale up, spot a spy
-- Job XP from: finishing a bounty, finishing an expedition, recruiting
-- Top perk idea: Spymaster's Eye (spot a spy before they act)
-- This is where the crew fix lands: a paid guide early, trusted crew as friendship grows
+### Politician (lead: Speech)
+Replaces Captain (2026-12-19). Built on what's already in the game: talking, friendship and `gossip.gd`.
+- Speech: work the town through talk; start, steer and squash rumors
+- Farming: host a harvest supper or hand out produce to win people over
+- Exploration: canvass; learn where people gather and when, and be there
+- Combat: post bounties on the town board; when they're done, the town credits you
+- Job XP from: a rumor of yours reaching a new villager, quashing a bad rumor, hosting, a bounty you posted being finished
+- Possible mentor: Wren (mail carrier; hears everything)
+- Top perk idea: Council Seat (call town votes on rebuild projects)
+
+New pieces it needs:
+- **Approval**: one town-wide number for how the town sees you, built from friendship and the tone of rumors about you.
+- **Rumor tone**: each rumor is good or bad for someone. Today `gossip.gd` spreads facts with no tone.
+- **Working rumors**: start one about something true (a gift, a finished favor, a big harvest); talk to a villager
+  carrying a bad one to blunt it; see who has heard what.
+- **Spin, not lies**: rumors come from real events, so game code still owns the facts. Pushing too hard (spreading the
+  same rumor to everyone, or about a friend) can backfire and cost approval.
 
 ## How jobs work (proposal)
 - **Unlock:** level 3 in the job's lead skill, then meet its mentor (a story beat or favor). Hidden until then.
@@ -81,7 +90,8 @@ Top perk idea: <...>
 Then write perks with the template in [../SKILL_TREE_TEMPLATE.md](../SKILL_TREE_TEMPLATE.md).
 
 Future job ideas (not designed):
-- Builder: the town rebuild projects (needs the rebuild goal designed first)
+- Builder: building the rebuild projects the Politician's council votes for
+- Captain: crew, expeditions, spies (parked, see [../ideas/crew-and-expeditions.md](../ideas/crew-and-expeditions.md))
 - Rancher: animals, if they're added
 - Merchant: running a stall or shop
 

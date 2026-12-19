@@ -44,9 +44,10 @@ Any single path must be playable alone. Mixing paths makes each stronger.
 | Old Mine, pickaxe, mining perks | Delver job | mine built; job proposal | sell maps, rumors |
 | Monsters, combat | Combat | built (mine monsters, straw dummy) | none |
 | Blacksmith, sprinklers, tool upgrades | Smith job | proposal | villager orders |
-| Bounty board | Captain job | proposal | villager requests |
+| Bounty board (town board) | Politician posts, Combat completes | proposal | posting bounties wins approval |
+| Town gossip, approval, council votes | Politician job | gossip built; rest proposal | core |
 | Cooking, meals | Cook job | proposal | catering, gifts |
-| Crew, expeditions | Captain job | proposal | recruiting trusted villagers |
+| Crew, expeditions, spies | parked (was Captain job) | idea | recruiting trusted villagers |
 
 ## Problems
 | Problem | Status |
@@ -58,7 +59,7 @@ Any single path must be playable alone. Mixing paths makes each stronger.
 | Town rebuild goal not designed | Open, see below |
 
 ## Town rebuild goal (open)
-Direction so far: a series of town council votes.
+Direction so far: a series of town council votes, called through the Politician job's Council Seat.
 - Each rebuild project needs something from all four classes (food, ore, cleared floors, votes).
 - Speech players vote and rally support; other paths supply what the project needs.
 - A solo player of any class can finish it, more slowly.
