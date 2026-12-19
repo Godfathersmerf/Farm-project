@@ -496,7 +496,7 @@ func _use_on_field(c: Vector2i, slot: Dictionary) -> void:
 					hud.toast("You clear away the withered plant.")
 			elif f != null:
 				hud.toast("Something is growing here." if f["crop"] != "" else "Already tilled. Plant some seeds.")
-			elif Game.spend(FarmingSkill.till_cost(2)):
+			elif Game.spend(Smithing.hoe_energy(FarmingSkill.till_cost(2))):  # upgraded hoe (smithing.gd)
 				Game.field[k] = {"water": Game.rain, "crop": "", "age": 0}
 				FarmingSkill.on_till()
 		"can":
@@ -570,7 +570,7 @@ func _shop() -> void:
 					Game.buy_seeds(k, q)
 					hud.toast("Bought %d %s seed%s." % [q, k, "" if q == 1 else "s"])
 					_shop()})
-	if Game.max_water < 40 + int(Game.skills["applied"]["max_water"]):
+	if Game.max_water < 40 + int(Game.skills["applied"]["max_water"]) + Smithing.water_bonus():
 		ch.append({"label": "Big watering can  %dg" % SpeechSkill.price(250), "disabled": Game.gold < SpeechSkill.price(250), "fn": func():
 			Game.buy_big_can()
 			hud.toast("Your can now holds %d waterings." % Game.max_water)

@@ -292,6 +292,8 @@ const KINDS := {
 	"signpost": {"file": "../props/sign.png", "fw": 1, "fh": 1, "label": "East: Willowbrook Square. West: the farm."},
 	"hedge": {"file": "hedge.png", "fw": 1, "fh": 1, "frames": 4, "label": "A neat hedge."},
 	"dummy": {"file": "dummy.png", "fw": 1, "fh": 1, "frames": 2, "use": "dummy", "label": "Grandpa's old training dummy"},
+	# Smithing (smithing.gd): the old town forge. Frames: 0 cold, 1-2 lit (smithing_view.gd picks the frame).
+	"forge": {"file": "../smithing/forge.png", "fw": 3, "fh": 2, "frames": 3, "system": "smithing", "label": "The old forge"},
 	# Debug room stations (debug_tools.gd, debug builds only). They reuse town art.
 	"dbg_skills": {"file": "fountain.png", "fw": 3, "fh": 3, "frames": 2, "use": "debug", "station": "skills", "label": "Skill fountain"},
 	"dbg_perks": {"file": "well.png", "fw": 2, "fh": 2, "use": "debug", "station": "perks", "label": "Perk well"},
@@ -320,7 +322,7 @@ const OBJECTS := {
 		["bakery", 12, 7], ["store", 17, 7], ["post", 27, 7],
 		["house_a", 13, 25], ["house_b", 18, 25], ["house_a", 28, 25],
 		["fountain", 23, 16], ["market", 19, 13], ["board", 33, 9], ["well", 42, 13],
-		["arch", 23, 2], ["sign", 22, 3], ["signpost", 2, 15],
+		["arch", 23, 2], ["sign", 22, 3], ["signpost", 2, 15], ["forge", 5, 19, 0],
 		["lamp", 17, 13], ["lamp", 32, 13], ["lamp", 17, 22], ["lamp", 32, 22], ["lamp", 9, 15], ["lamp", 41, 15],
 		["bench", 19, 21], ["bench", 28, 21], ["bench", 33, 19],
 		["crates", 23, 10], ["barrel", 26, 10], ["barrel", 11, 10],

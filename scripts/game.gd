@@ -61,6 +61,10 @@ const GOODS := {
 	"old_coin": {"name": "Old Coin", "sell": 50, "gift": "a tarnished old coin"},
 	"scrap": {"name": "Scrap Metal", "sell": 5, "gift": "a bit of scrap metal"},
 	"jelly": {"name": "Slime Jelly", "sell": 12, "gift": "a wobbly blob of slime jelly"},
+	# From the town forge (smithing.gd):
+	"copper_bar": {"name": "Copper Bar", "sell": 45, "gift": "a bright copper bar"},
+	"iron_bar": {"name": "Iron Bar", "sell": 90, "gift": "a solid iron bar"},
+	"sprinkler": {"name": "Sprinkler", "sell": 150, "gift": "a little copper sprinkler"},
 }
 
 var day: int
@@ -416,7 +420,7 @@ func buy_seeds(crop: String, qty: int) -> bool:
 
 
 func buy_big_can() -> bool:
-	var extra := int(skills["applied"]["max_water"])  # perk bonus (skills.gd) stays on top of the big can
+	var extra := int(skills["applied"]["max_water"]) + Smithing.water_bonus()  # perk and can-upgrade bonuses stay on top of the big can
 	var cost: int = SpeechSkill.price(250)
 	if gold < cost or max_water >= 40 + extra:
 		return false
