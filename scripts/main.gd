@@ -33,6 +33,7 @@ var _fade: ColorRect
 var _switching := false  # true while fading between areas
 var fishing_game: CanvasLayer  # fishing_minigame.gd
 var monsters: Monsters
+var debug: DebugTools  # debug_tools.gd: console (`) and debug room (F9); debug builds only
 
 ## Light tint over each season, multiplied with the day/night colour.
 const SEASON_TINT := {"spring": Color(1, 1, 1), "summer": Color(1.0, 0.97, 0.88),
@@ -89,6 +90,10 @@ func _ready() -> void:
 	fishing_game = preload("res://scripts/fishing_minigame.gd").new()
 	add_child(fishing_game)
 	fishing_game.finished.connect(_on_fish_done)
+	if DebugTools.enabled():
+		debug = DebugTools.new()
+		debug.main = self
+		add_child(debug)
 	if TouchControls.wanted():
 		var tc := TouchControls.new()
 		tc.main = self
@@ -254,6 +259,8 @@ func _update_night() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var k: int = event.physical_keycode
+		if debug and debug.is_open():
+			return
 		if k == KEY_F2:
 			_cycle_ai()
 			return
@@ -439,6 +446,9 @@ func _use_object(obj: Dictionary, slot: Dictionary) -> void:
 			hud.toast("Forest trail. Closed for repairs until a later version of the game.")
 		"dummy":
 			_bonk_dummy(obj)
+		"debug":
+			if debug:
+				debug.use_station(obj)
 		_:
 			if obj.has("fw") and obj["fh"] >= 4:
 				hud.toast("%s. The door is locked for now. (Inside rooms come in a later version.)" % obj["label"])

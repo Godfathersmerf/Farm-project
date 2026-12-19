@@ -227,11 +227,30 @@ const MAPS := {
 		"#################################,,,##",
 		"######################################",
 	],
+	"debug": [
+		"tttttttttttttttttttttttttt",
+		"t........................t",
+		"t........................t",
+		"t........................t",
+		"t........................t",
+		"t........................t",
+		"t.......qqqqqqqqqq.......t",
+		"t.......qqqqqqqqqq.......t",
+		"t.......qqqqqqqqqq.......t",
+		"t.......qqqqqqqqqq.......t",
+		"t.......qqqqqqqqqq.......t",
+		"t........................t",
+		"t.www....................t",
+		"t.www....................t",
+		"t........................t",
+		"tttttttttttttttttttttttttt",
+	],
 }
 
 const NAMES := {"farm": "Your farm", "town": "Willowbrook Square", "forest": "Whisperwood Forest",
 	"cave1": "Old Mine, floor 1", "cave2": "Old Mine, floor 2", "cave3": "Old Mine, floor 3",
-	"cave4": "Old Mine, floor 4", "cave5": "Old Mine, floor 5"}
+	"cave4": "Old Mine, floor 4", "cave5": "Old Mine, floor 5",
+	"debug": "Debug room"}
 
 ## Walking onto an exit tile takes you to [area, arrival tile, facing].
 const EXITS := {
@@ -243,6 +262,7 @@ const EXITS := {
 	"cave3": {Vector2i(3, 3): ["cave2", Vector2i(28, 19), "down"], Vector2i(30, 18): ["cave4", Vector2i(3, 4), "down"]},
 	"cave4": {Vector2i(3, 3): ["cave3", Vector2i(30, 19), "down"], Vector2i(4, 20): ["cave5", Vector2i(3, 4), "down"]},
 	"cave5": {Vector2i(3, 3): ["cave4", Vector2i(4, 21), "down"]},
+	"debug": {},  # no exits: F9 or the travel sign (debug_tools.gd)
 }
 
 ## Object kinds. file: image in res://art/town/. fw x fh: the tiles it stands on (all solid,
@@ -272,12 +292,29 @@ const KINDS := {
 	"signpost": {"file": "../props/sign.png", "fw": 1, "fh": 1, "label": "East: Willowbrook Square. West: the farm."},
 	"hedge": {"file": "hedge.png", "fw": 1, "fh": 1, "frames": 4, "label": "A neat hedge."},
 	"dummy": {"file": "dummy.png", "fw": 1, "fh": 1, "frames": 2, "use": "dummy", "label": "Grandpa's old training dummy"},
+	# Debug room stations (debug_tools.gd, debug builds only). They reuse town art.
+	"dbg_skills": {"file": "fountain.png", "fw": 3, "fh": 3, "frames": 2, "use": "debug", "station": "skills", "label": "Skill fountain"},
+	"dbg_perks": {"file": "well.png", "fw": 2, "fh": 2, "use": "debug", "station": "perks", "label": "Perk well"},
+	"dbg_items": {"file": "market_stall.png", "fw": 3, "fh": 2, "use": "debug", "station": "items", "label": "Supply crates"},
+	"dbg_crates": {"file": "crates.png", "fw": 1, "fh": 1, "use": "debug", "station": "items", "label": "Supply crates"},
+	"dbg_time": {"file": "lamp.png", "fw": 1, "fh": 1, "use": "debug", "station": "time", "label": "Clock lamp"},
+	"dbg_people": {"file": "bench.png", "fw": 2, "fh": 1, "use": "debug", "station": "people", "label": "Friendship bench"},
+	"dbg_story": {"file": "notice_board.png", "fw": 2, "fh": 2, "use": "debug", "station": "story", "label": "Story board"},
+	"dbg_monsters": {"file": "barrel.png", "fw": 1, "fh": 1, "use": "debug", "station": "monsters", "label": "Monster barrel"},
+	"dbg_rest": {"file": "flowerbed.png", "fw": 1, "fh": 1, "use": "debug", "station": "rest", "label": "Rest flowers"},
+	"dbg_travel": {"file": "../props/sign.png", "fw": 1, "fh": 1, "use": "debug", "station": "travel", "label": "Travel sign"},
+	"dbg_note": {"file": "../props/sign.png", "fw": 1, "fh": 1, "label": "Debug room. Press ` (or F1) for the console; type help. F9 goes back."},
 }
 
 ## [kind, x, y] (top-left tile of what it stands on). Hedges add a frame: 0 middle, 1 left end, 2 right end.
 const OBJECTS := {
 	"forest": [["mouth", 19, 2]],
 	"cave1": [], "cave2": [], "cave3": [], "cave4": [], "cave5": [],
+	"debug": [
+		["dbg_time", 3, 2], ["dbg_perks", 6, 2], ["dbg_skills", 11, 1], ["dbg_items", 17, 2], ["dbg_crates", 21, 3],
+		["dbg_people", 3, 8], ["dbg_story", 21, 7], ["dbg_note", 13, 5],
+		["dbg_rest", 6, 12], ["dbg_monsters", 17, 12], ["dummy", 14, 12, 0], ["dbg_travel", 22, 12],
+	],
 	"farm": [["signpost", 30, 6], ["dummy", 7, 16, 0]],
 	"town": [
 		["bakery", 12, 7], ["store", 17, 7], ["post", 27, 7],
