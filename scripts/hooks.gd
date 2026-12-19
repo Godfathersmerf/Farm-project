@@ -99,3 +99,18 @@ static func state(id: String) -> Dictionary:
 		var s := script_of(id)
 		g.ext[id] = s.new_state() if _has(s, "new_state") else {}
 	return g.ext[id]
+
+
+## Quest unlocks (BUILD_PLAN.md contract). Stored in Game.ext["quests"]["unlocks"] so any system can
+## check them even before quests.gd exists; quests.gd sets them when a chapter is done.
+static func unlocked(id: String) -> bool:
+	var g := _g()
+	return g != null and g.ext.get("quests", {}).get("unlocks", {}).has(id)
+
+
+static func unlock(id: String) -> void:
+	var q: Dictionary = state("quests")
+	if not q.has("unlocks"):
+		q["unlocks"] = {}
+	q["unlocks"][id] = true
+	_g().notify("unlocked", {"id": id})

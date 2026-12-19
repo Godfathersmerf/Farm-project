@@ -16,7 +16,8 @@ Rules for every thread: `docs/FEATURE_WORKFLOW.md`, `docs/design/PHILOSOPHY.md`.
 ## Contracts between systems
 Names other threads rely on. Change one only by telling the organizer.
 
-### Unlocks (quest rewards). `Quests.unlocked(id) -> bool`; debug `unlock <id>`.
+### Unlocks (quest rewards). Check with `Hooks.unlocked(id)`; set with `Hooks.unlock(id)` (fires `unlocked {id}`).
+Stored in `Game.ext["quests"]["unlocks"]`, so systems work before quests.gd lands. Debug: `unlock <id>` (quests.gd adds it).
 | Job | Unlock ids, in chapter order |
 |---|---|
 | Cook | `cook_minigame`, `fillet`, `buff_meals`, `catering`, `head_chef` |
