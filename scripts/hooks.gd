@@ -29,11 +29,14 @@ const SYSTEMS := {
 ##   harvested {crop}               fish_caught {fish, level}    tree_felled {area}
 ##   rock_broken {area, ore}        monster_defeated {kind, area, boss}
 ##   day_started {day, season}      shipped {item, n}            (one per item kind at day end)
+## social.gd: rumor_started {id, tone}  approval_changed {value}  favor_brokered {a, b}
+##   election {won, votes: {id: bool}, yes, of}  want_learned {who}
 const EVENTS := ["area_entered", "talked", "gift", "harvested", "fish_caught", "tree_felled",
 	"rock_broken", "monster_defeated", "day_started", "shipped",
 	"bounty_posted", "bounty_done",  # bounties.gd: {id, by, for}; by = "player" or a villager id
 	"smelted", "upgraded", "crafted", "order_done",  # smithing.gd
-	"unlocked", "chapter_done", "line_done", "fact_learned"]  # quests: unlocked {id}, chapter_done {line, n}, line_done {line}, fact_learned {who, kind}
+	"unlocked", "chapter_done", "line_done", "fact_learned",  # quests: unlocked {id}, chapter_done {line, n}, line_done {line}, fact_learned {who, kind}
+	"rumor_started", "approval_changed", "favor_brokered", "election", "want_learned"]
 
 static var _scripts := {}
 
