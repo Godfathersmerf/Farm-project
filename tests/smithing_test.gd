@@ -298,15 +298,15 @@ func _run() -> void:
 	check(int(game.gold) == gold0 + 209 and S.open_orders().is_empty(), "the order board fills an order (%d)" % (int(game.gold) - gold0))
 
 	# --- debug commands ---
-	var out: Array = H.call_all("debug_command", ["toollevels", PackedStringArray()])
+	var out: Array = _dbg(["toollevels", PackedStringArray()])
 	check(out.size() == 1 and String(out[0]).contains("Iron axe"), "debug toollevels lists the tools")
-	out = H.call_all("debug_command", ["smelt", PackedStringArray(["iron", "2"])])
+	out = _dbg(["smelt", PackedStringArray(["iron", "2"])])
 	check(String(out[0]).contains("2 iron bars"), "debug smelt makes bars (%s)" % out[0])
-	out = H.call_all("debug_command", ["sprinkler", PackedStringArray()])
+	out = _dbg(["sprinkler", PackedStringArray()])
 	check(int(game.inv["sprinkler"]) == 1, "debug sprinkler gives one")
-	out = H.call_all("debug_command", ["orders", PackedStringArray(["post"])])
+	out = _dbg(["orders", PackedStringArray(["post"])])
 	check(S.open_orders().size() == 1 and String(out[0]).contains("due day"), "debug orders post adds an order")
-	out = H.call_all("debug_command", ["upgrade", PackedStringArray(["pick"])])
+	out = _dbg(["upgrade", PackedStringArray(["pick"])])
 	check(S.tool_level("pick") == 2, "debug upgrade raises a tool")
 	check(H.call_all("debug_command", ["nope", PackedStringArray()]).all(func(r): return String(r) == ""), "unknown commands pass through")
 
@@ -328,3 +328,8 @@ func _run() -> void:
 	game.delete_save()
 	print("ALL PASSED" if fails == 0 else "%d FAILED" % fails)
 	quit()
+
+
+## Debug command results from every system, minus the ones that aren't theirs (""), like debug_tools does.
+func _dbg(a: Array) -> Array:
+	return load("res://scripts/hooks.gd").call_all("debug_command", a).filter(func(r): return String(r) != "")
