@@ -1,0 +1,731 @@
+{
+  "_help": "Hand-written story beats. The game checks 'conditions'; the AI only picks among beats whose conditions pass, and rewrites 'text'. Effects are applied by game code. See addons/story_director/README.md.",
+  "beats": [
+    {
+      "id": "letter_from_home",
+      "title": "A letter from home",
+      "summary": "Wren the mail carrier brings {player} a letter from their family, asking how the farm is going, with a little money tucked inside.",
+      "text": "Wren skids up to your gate on her bike, waving an envelope. \"Mail! Real mail! For YOU!\" It's from home: \"Proud of you. Eat something green. Here's a little something for seeds.\"",
+      "conditions": [
+        "day >= 2",
+        "day <= 5"
+      ],
+      "priority": 1,
+      "tags": [
+        "family",
+        "cozy"
+      ],
+      "choices": [
+        {
+          "label": "Write back tonight",
+          "effects": {
+            "gold": 60,
+            "friend": {
+              "wren": 3
+            },
+            "fact_for": {
+              "wren": "You delivered {player} a letter from their family, with money inside."
+            }
+          },
+          "result": "You pocket the 60g and start a reply in your head. It's a good feeling, being missed.",
+          "tags": [
+            "family"
+          ],
+          "remember": "{player} got a letter from home with 60g and planned to write back."
+        }
+      ]
+    },
+    {
+      "id": "umbrella_in_field",
+      "title": "A runaway umbrella",
+      "summary": "In the rain, a yellow umbrella has blown into {player}'s field. It has Juniper's name stitched on the handle.",
+      "text": "A yellow umbrella is tumbling across your field in the rain. Stitched on the handle, in neat thread: JUNIPER.",
+      "conditions": [
+        "rain",
+        "met",
+        "day >= 2",
+        "season != winter"
+      ],
+      "tags": [
+        "juniper",
+        "kind"
+      ],
+      "choices": [
+        {
+          "label": "Run it over to her",
+          "effects": {
+            "energy": -8,
+            "friendship": 8,
+            "fact": "{player} ran your runaway yellow umbrella back to you through the rain.",
+            "set_flags": [
+              "returned_umbrella"
+            ]
+          },
+          "result": "You find Juniper soaked under the stall awning. She laughs so hard she has to sit down. \"My hero. My damp hero.\"",
+          "tags": [
+            "kind"
+          ]
+        },
+        {
+          "label": "Prop it by the gate for later",
+          "effects": {
+            "set_flags": [
+              "kept_umbrella"
+            ]
+          },
+          "result": "You lean it by the gate. It makes a cheerful yellow spot on a grey day.",
+          "tags": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost_locket",
+      "title": "The lost locket",
+      "summary": "Juniper is upset: she lost her grandmother's locket somewhere near the pond and asks {player} to help look.",
+      "text": "Juniper is walking slow circles by the pond, eyes on the grass. \"I've lost Gran's locket. It was right here yesterday, I know it was.\"",
+      "conditions": [
+        "met",
+        "day >= 3",
+        "friendship >= 10"
+      ],
+      "speaker": "Juniper",
+      "priority": 1,
+      "tags": [
+        "juniper",
+        "kind",
+        "mystery"
+      ],
+      "choices": [
+        {
+          "label": "Help her search (tiring)",
+          "requires": [
+            "energy >= 20"
+          ],
+          "effects": {
+            "energy": -20,
+            "friendship": 12,
+            "fact": "{player} spent the morning helping you search the pond for your grandmother's locket, and found it in the reeds.",
+            "set_flags": [
+              "locket_found"
+            ]
+          },
+          "result": "Twenty minutes in the reeds and there it is, glinting. Juniper holds it tight and doesn't say anything for a while. Then: \"Thank you. Really.\"",
+          "tags": [
+            "kind"
+          ]
+        },
+        {
+          "label": "Promise to keep an eye out",
+          "effects": {
+            "set_flags": [
+              "locket_missing"
+            ]
+          },
+          "result": "\"Thanks. If you see a little silver thing with a bee on it...\" She goes back to circling.",
+          "tags": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locket_turns_up",
+      "title": "Something shiny",
+      "summary": "While working the field, {player} spots a little silver locket with a bee on it: Juniper's lost locket, carried off by a crow.",
+      "text": "Something glints between the furrows. A little silver locket with a bee on it. A crow must have dropped it.",
+      "conditions": [
+        "flag:locket_missing",
+        "!flag:locket_found"
+      ],
+      "tags": [
+        "juniper",
+        "kind",
+        "mystery"
+      ],
+      "choices": [
+        {
+          "label": "Bring it to Juniper",
+          "effects": {
+            "friendship": 15,
+            "fact": "{player} found your grandmother's locket in their field and brought it straight back to you.",
+            "set_flags": [
+              "locket_found"
+            ],
+            "clear_flags": [
+              "locket_missing"
+            ]
+          },
+          "result": "Juniper gasps, then hugs you, then apologizes for hugging you, then hugs you again.",
+          "tags": [
+            "kind"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locket_story",
+      "title": "Tea and a story",
+      "summary": "Juniper invites {player} for tea to say thanks for the locket, and tells the story of her grandmother's pumpkin patch.",
+      "text": "There's a note on your door in Juniper's loopy writing: \"Tea at the stall at noon? I owe you a story. And a scone.\"",
+      "conditions": [
+        "flag:locket_found",
+        "days_since.lost_locket >= 2"
+      ],
+      "speaker": "Juniper",
+      "priority": 2,
+      "tags": [
+        "juniper",
+        "cozy"
+      ],
+      "choices": [
+        {
+          "label": "Go for tea",
+          "requires": [
+            "energy >= 5"
+          ],
+          "effects": {
+            "energy": 15,
+            "friendship": 6,
+            "unlock_pumpkin": true,
+            "fact": "You had tea with {player} and told them about your grandmother's pumpkin patch."
+          },
+          "result": "The scone is warm. The story is about a pumpkin so big it needed its own wheelbarrow. Juniper says she'll ask the stall to stock pumpkin seeds for you.",
+          "tags": [
+            "social",
+            "cozy"
+          ]
+        },
+        {
+          "label": "Send a note: busy day",
+          "result": "You leave a note: \"Rain check?\" She draws a little cloud on it and sticks it back on your door.",
+          "tags": [
+            "hardworking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crows",
+      "title": "Crows!",
+      "summary": "A gang of crows has found {player}'s seedlings and is eyeing them hungrily from the fence.",
+      "text": "Six crows are lined up on your fence like a jury, staring at your seedlings.",
+      "conditions": [
+        "field.planted >= 3",
+        "!flag:scarecrow"
+      ],
+      "once": false,
+      "cooldown": 4,
+      "tags": [
+        "farm",
+        "practical"
+      ],
+      "choices": [
+        {
+          "label": "Build a scarecrow (60g)",
+          "requires": [
+            "gold >= 60"
+          ],
+          "effects": {
+            "gold": -60,
+            "set_flags": [
+              "scarecrow"
+            ]
+          },
+          "result": "You stuff an old shirt with straw and give it a radish nose. The crows file a complaint and leave for good.",
+          "tags": [
+            "practical"
+          ]
+        },
+        {
+          "label": "Chase them off yourself",
+          "effects": {
+            "energy": -10
+          },
+          "result": "You flap your arms and shout. They leave. They'll be back.",
+          "tags": [
+            "hardworking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stall_lunch",
+      "title": "The town lunch",
+      "summary": "The seed stall is hosting a town lunch and is short on vegetables; they ask {player} to sell them five radishes.",
+      "text": "A hand-painted sign on the stall: TOWN LUNCH TOMORROW. Underneath, smaller: \"...we are short on radishes. Help?\"",
+      "conditions": [
+        "shipped >= 6",
+        "day >= 4"
+      ],
+      "tags": [
+        "town",
+        "trade"
+      ],
+      "choices": [
+        {
+          "label": "Sell them 5 radishes (150g)",
+          "requires": [
+            "inv.radish >= 5"
+          ],
+          "effects": {
+            "gold": 150,
+            "items": {
+              "radish": -5
+            },
+            "friendship": 4,
+            "fact": "{player} supplied the radishes for the town lunch."
+          },
+          "result": "The stall keeper pays you 150g, more than the bin would. Half the town eats your radishes the next day.",
+          "tags": [
+            "trade",
+            "social"
+          ]
+        },
+        {
+          "label": "Donate 5 radishes",
+          "requires": [
+            "inv.radish >= 5"
+          ],
+          "effects": {
+            "items": {
+              "radish": -5
+            },
+            "friendship": 10,
+            "fact": "{player} donated five radishes to the town lunch for free.",
+            "gossip": {
+              "source": "mira",
+              "news": "{player} donated five radishes to the town lunch for free",
+              "news_you": "you donated radishes to the town lunch"
+            },
+            "friend": {
+              "mira": 6
+            }
+          },
+          "result": "Mira hears about it before lunch. By dinner, so has everyone else. Twice.",
+          "tags": [
+            "kind",
+            "social"
+          ]
+        },
+        {
+          "label": "Not this time",
+          "result": "You leave them to it. Someone will turn up with radishes.",
+          "tags": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tired_farmer",
+      "title": "A thermos on the step",
+      "summary": "After {player} passed out in the field last night and Bram carried them home, Bram left a warm thermos of tea and a gruff note on their doorstep.",
+      "text": "There's a thermos on your step, still warm, with a note in blocky capitals: \"BED BEFORE 2. THE FIELD ISN'T A MATTRESS. - BRAM\"",
+      "conditions": [
+        "passed_out_yesterday",
+        "met"
+      ],
+      "once": false,
+      "cooldown": 5,
+      "priority": 3,
+      "tags": [
+        "bram",
+        "cozy"
+      ],
+      "choices": [
+        {
+          "label": "Drink it on the step",
+          "effects": {
+            "energy": 25,
+            "friend": {
+              "bram": 4
+            },
+            "fact_for": {
+              "bram": "You left {player} a thermos of tea after carrying them home from the field."
+            }
+          },
+          "result": "It's strong black tea with far too much honey. You feel about forty percent more like a person.",
+          "tags": [
+            "cozy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "painting_at_pond",
+      "title": "Painting by the pond",
+      "summary": "Juniper, a former painter, is painting by the pond for the first time in years and asks {player} to sit and keep her company.",
+      "text": "Juniper has an easel set up by the pond. \"First time in years,\" she says, not looking up. \"Sit? It's easier when someone's there.\"",
+      "conditions": [
+        "friendship >= 40",
+        "season != winter"
+      ],
+      "speaker": "Juniper",
+      "tags": [
+        "juniper",
+        "cozy",
+        "social"
+      ],
+      "choices": [
+        {
+          "label": "Sit with her a while",
+          "effects": {
+            "energy": -5,
+            "friendship": 10,
+            "fact": "{player} sat with you by the pond while you painted for the first time in years.",
+            "set_flags": [
+              "saw_painting"
+            ]
+          },
+          "result": "She paints the pond, the stall, and, when she thinks you're not looking, your farmhouse.",
+          "tags": [
+            "social",
+            "cozy"
+          ]
+        },
+        {
+          "label": "Wave and get to work",
+          "result": "\"Go on, farmer.\" She's smiling at the canvas.",
+          "tags": [
+            "hardworking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flower_festival",
+      "title": "The Flower Festival",
+      "summary": "Today is Willowbrook's summer Flower Festival. There's a contest for the best crop; Juniper is running the flower stand.",
+      "text": "Bunting everywhere. It's the Flower Festival, and there's a hand-lettered sign: BEST CROP CONTEST, ENTRIES BY NOON.",
+      "conditions": [
+        "day >= 8",
+        "season == summer"
+      ],
+      "priority": 4,
+      "tags": [
+        "town",
+        "festival",
+        "social"
+      ],
+      "choices": [
+        {
+          "label": "Enter your best pumpkin",
+          "requires": [
+            "inv.pumpkin >= 1"
+          ],
+          "effects": {
+            "items": {
+              "pumpkin": -1
+            },
+            "gold": 300,
+            "friendship": 8,
+            "fact": "{player} won the Flower Festival's best crop contest with a pumpkin.",
+            "set_flags": [
+              "festival_winner"
+            ],
+            "gossip": {
+              "source": "juniper",
+              "news": "{player} won the Flower Festival's best crop contest with a giant pumpkin",
+              "news_you": "you won the Flower Festival with that giant pumpkin"
+            }
+          },
+          "result": "The judges circle it three times. First prize: 300g and a ribbon. Juniper cheers loudest.",
+          "tags": [
+            "social",
+            "proud"
+          ]
+        },
+        {
+          "label": "Enter a carrot",
+          "requires": [
+            "inv.carrot >= 1"
+          ],
+          "effects": {
+            "items": {
+              "carrot": -1
+            },
+            "gold": 80,
+            "friendship": 5,
+            "fact": "{player} took second place at the Flower Festival with a carrot.",
+            "gossip": {
+              "source": "juniper",
+              "news": "{player} took second place at the Flower Festival with a carrot",
+              "news_you": "you took second place at the festival"
+            }
+          },
+          "result": "Second place! 80g and a slightly smaller ribbon.",
+          "tags": [
+            "social"
+          ]
+        },
+        {
+          "label": "Just enjoy the festival",
+          "effects": {
+            "energy": 10,
+            "friendship": 4,
+            "fact": "You spent the Flower Festival with {player}."
+          },
+          "result": "You eat too many honey cakes and dance badly with Juniper. Best day in a while.",
+          "tags": [
+            "cozy",
+            "social"
+          ]
+        },
+        {
+          "label": "Help Mira serve the secret pie",
+          "requires": [
+            "flag:pie_partner"
+          ],
+          "effects": {
+            "friend": {
+              "mira": 10
+            },
+            "friendship": 4,
+            "gossip": {
+              "source": "mira",
+              "news": "Mira's secret pumpkin pie was the hit of the Flower Festival, made with {player}'s pumpkin",
+              "news_you": "your pumpkin made the best pie at the festival"
+            }
+          },
+          "result": "The pie is gone in eleven minutes. Mira tells everyone the pumpkin was yours. Juniper takes the last slice and does not share.",
+          "tags": [
+            "social",
+            "kind"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_swap",
+      "title": "Seed swap",
+      "summary": "A traveling seed seller passes through and offers to trade a bag of mixed seeds for some of {player}'s carrots.",
+      "text": "A cart with a patched green canopy is parked by the stall. \"Seed swap!\" calls the driver. \"Bring me carrots, I'll make it worth your while.\"",
+      "conditions": [
+        "day >= 5",
+        "inv.carrot >= 2"
+      ],
+      "tags": [
+        "trade",
+        "farm"
+      ],
+      "choices": [
+        {
+          "label": "Trade 2 carrots for seeds",
+          "effects": {
+            "items": {
+              "carrot": -2,
+              "carrot_seed": 4,
+              "radish_seed": 4
+            }
+          },
+          "result": "Four carrot seeds and four radish seeds. A fair trade, maybe a little better.",
+          "tags": [
+            "trade",
+            "practical"
+          ]
+        },
+        {
+          "label": "Keep your carrots",
+          "result": "The cart rattles off toward the next town.",
+          "tags": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "big_harvest_party",
+      "title": "Word gets around",
+      "summary": "After {player}'s overflowing shipping bin, Juniper suggests a little harvest supper at the stall to celebrate.",
+      "text": "Juniper catches you at the gate. \"That bin last night! We should celebrate. Supper at the stall tonight, my treat?\"",
+      "conditions": [
+        "big_ship_yesterday",
+        "met",
+        "friendship >= 20"
+      ],
+      "speaker": "Juniper",
+      "tags": [
+        "juniper",
+        "social",
+        "proud"
+      ],
+      "choices": [
+        {
+          "label": "Yes, absolutely",
+          "effects": {
+            "friendship": 8,
+            "energy": 10,
+            "fact": "You and {player} had a little harvest supper at the stall to celebrate their big shipment."
+          },
+          "result": "Soup, bread, and a lot of talk about pumpkins. You walk home under the stars.",
+          "tags": [
+            "social",
+            "cozy"
+          ]
+        },
+        {
+          "label": "Rain check, lots to do",
+          "result": "\"Workaholic.\" She says it fondly.",
+          "tags": [
+            "hardworking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bram_rowboat",
+      "title": "The old rowboat",
+      "speaker": "Bram",
+      "summary": "Bram is struggling to drag his old rowboat down to the pond to patch it, and grumbles that he doesn't need help.",
+      "text": "Bram is dragging an upside-down rowboat toward the pond, one stubborn inch at a time. \"Don't need help,\" he says, to nobody. The boat disagrees.",
+      "conditions": [
+        "day >= 7",
+        "met.bram",
+        "season != winter"
+      ],
+      "tags": [
+        "bram",
+        "kind",
+        "hardworking"
+      ],
+      "choices": [
+        {
+          "label": "Grab the other end (tiring)",
+          "requires": [
+            "energy >= 15"
+          ],
+          "effects": {
+            "energy": -15,
+            "friend": {
+              "bram": 12
+            },
+            "fact_for": {
+              "bram": "{player} helped you haul your old rowboat down to the pond without being asked."
+            },
+            "set_flags": [
+              "helped_bram_boat"
+            ],
+            "gossip": {
+              "source": "bram",
+              "news": "{player} helped Bram carry his rowboat to the pond",
+              "news_you": "you helped Bram with his boat"
+            }
+          },
+          "result": "Together it takes five minutes. Bram says \"Hmph,\" which you are fairly sure means thank you.",
+          "tags": [
+            "kind",
+            "hardworking"
+          ]
+        },
+        {
+          "label": "Leave him to it",
+          "result": "You hear a lot of grumbling from the pond all morning. It sounds like progress.",
+          "tags": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bram_fishing",
+      "title": "An invitation, sort of",
+      "speaker": "Bram",
+      "summary": "Bram's rowboat is fixed, and he gruffly invites {player} out on the pond at dawn to fish, as thanks for helping.",
+      "text": "A note on your door in blocky capitals: \"BOAT FLOATS. DAWN TOMORROW IF YOU WANT. BRING NOTHING. - B\"",
+      "conditions": [
+        "flag:helped_bram_boat",
+        "days_since.bram_rowboat >= 2",
+        "season != winter"
+      ],
+      "priority": 2,
+      "tags": [
+        "bram",
+        "cozy",
+        "social"
+      ],
+      "choices": [
+        {
+          "label": "Go fishing at dawn",
+          "effects": {
+            "energy": -5,
+            "friend": {
+              "bram": 10
+            },
+            "fact_for": {
+              "bram": "You took {player} fishing in your fixed rowboat. They caught a fish and you told them about farming the old plot."
+            },
+            "items": {
+              "carp": 1
+            }
+          },
+          "result": "The pond is pink and still. You catch a pond carp, Bram catches none, and he tells you about the year the whole farm grew nothing but turnips. \"Keep it,\" he says. \"Ship it or eat it. Your call, kid.\"",
+          "tags": [
+            "social",
+            "cozy"
+          ]
+        },
+        {
+          "label": "Too much to do",
+          "result": "You leave a note: \"Next time?\" The next morning it's back on your door with one word added: \"FINE.\"",
+          "tags": [
+            "hardworking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mira_secret_pie",
+      "title": "Mira's secret pie",
+      "speaker": "Mira",
+      "summary": "Mira is perfecting a secret pumpkin pie recipe for the Flower Festival and quietly asks {player} for a pumpkin.",
+      "text": "Mira beckons you behind the bakery and lowers her voice. \"It's for the festival. A pumpkin pie. Nobody can know. Could you spare a pumpkin, dear?\"",
+      "conditions": [
+        "day >= 8",
+        "met.mira",
+        "!fired:flower_festival"
+      ],
+      "tags": [
+        "mira",
+        "kind",
+        "mystery"
+      ],
+      "choices": [
+        {
+          "label": "Give her a pumpkin",
+          "requires": [
+            "inv.pumpkin >= 1"
+          ],
+          "effects": {
+            "items": {
+              "pumpkin": -1
+            },
+            "gold": 120,
+            "friend": {
+              "mira": 14
+            },
+            "fact_for": {
+              "mira": "{player} gave you a pumpkin for your secret festival pie and promised not to tell."
+            },
+            "set_flags": [
+              "pie_partner"
+            ]
+          },
+          "result": "She pays you 120g, presses a floury finger to her lips, and shoos you out the back door.",
+          "tags": [
+            "kind",
+            "trade"
+          ]
+        },
+        {
+          "label": "Sorry, no pumpkins yet",
+          "result": "\"Next year, then!\" she says, already plotting.",
+          "tags": [
+            "practical"
+          ]
+        }
+      ]
+    }
+  ]
+}

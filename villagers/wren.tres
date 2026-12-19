@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="VillagerProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/villager_ai/villager_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+id = &"wren"
+display_name = "Wren"
+persona = "Wren is nineteen and carries the mail around Willowbrook on foot, so she sees everyone every day and always knows the news first. She is bright, curious and talks fast. She wants to be a writer and keeps a notebook of everything that happens in town. She thinks Juniper is the coolest person in town, sneaks honey buns from Mira, and loves Bram's fish stories even though she knows they are made up. She delivers the farmer's mail first thing every morning."
+speech_style = "Fast and excited. Lots of exclamation points. Asks questions back. Says \"okay okay okay\" when she has news. Friendly teasing. Never mean."
+likes = PackedStringArray("pumpkin", "radish", "letters", "stories", "notebooks")
+dislikes = PackedStringArray("boring days", "rain on her letters", "trash")
+secret = "Wren secretly writes the anonymous town newsletter, The Willowbrook Whisper, that everyone reads and nobody knows the author of."
+secret_friendship = 60
+fallback_lines = PackedStringArray("Mail's here! Well, not for you. Hi though!", "Can't stop, I've got six letters left!", "Okay okay okay, hi!")

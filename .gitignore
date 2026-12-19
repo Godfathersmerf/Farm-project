@@ -1,0 +1,39 @@
+# Godot
+.godot/
+.import/
+/export_presets.cfg
+*.translation
+mono_crash.*.json
+
+# Builds and exports
+/build/
+/export/
+*.pck
+*.wasm
+*.apk
+*.aab
+*.exe
+*.zip
+
+# AI models and binaries (downloaded at runtime)
+*.gguf
+*.bin
+*.tar.gz
+llama-server*
+models/
+
+# Backups
+*.prev*/
+
+# Secrets and local settings
+.env
+.env.*
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
