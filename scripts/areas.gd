@@ -277,7 +277,7 @@ const KINDS := {
 	"fountain": {"file": "fountain.png", "fw": 3, "fh": 3, "frames": 2, "use": "water", "label": "The town fountain"},
 	"well": {"file": "well.png", "fw": 2, "fh": 2, "use": "water", "label": "The old well"},
 	"market": {"file": "market_stall.png", "fw": 3, "fh": 2, "label": "Mira's bread cart. She sells here from 11 to 4."},
-	"board": {"file": "notice_board.png", "fw": 2, "fh": 2, "use": "board", "label": "Town notice board"},
+	"board": {"file": "notice_board.png", "fw": 2, "fh": 2, "use": "board", "system": "bounties", "label": "Town notice board"},
 	"lamp": {"file": "lamp.png", "fw": 1, "fh": 1, "label": "A street lamp."},
 	"bench": {"file": "bench.png", "fw": 2, "fh": 1, "use": "bench", "label": "A bench"},
 	"crates": {"file": "crates.png", "fw": 1, "fh": 1, "label": "Crates of apples for the store."},

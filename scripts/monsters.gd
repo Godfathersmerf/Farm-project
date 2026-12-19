@@ -19,6 +19,10 @@ const KINDS := {
 	"crab": {"name": "Rock Crab", "sheet": "crab", "hp": 40, "speed": 28.0, "dmg": 10, "sight": 2, "hide": true, "drop": ["copper", 0.7]},
 	"king_slime": {"name": "Slime King", "sheet": "blue_slime", "hp": 120, "speed": 18.0, "dmg": 12, "sight": 8, "boss": true,
 		"scale": 2.0, "drop": ["amethyst", 1.0]},
+	# Put in the world by bounties.gd: crows on the farm (drop nothing), Old Gloop on the forest path (named bounty).
+	"crow": {"name": "Crow", "sheet": "../bounties/crow", "hp": 10, "speed": 34.0, "dmg": 3, "sight": 5, "fly": true, "drop": ["jelly", 0.0]},
+	"gloop": {"name": "Old Gloop", "sheet": "slime", "hp": 90, "speed": 16.0, "dmg": 10, "sight": 6, "boss": true,
+		"scale": 1.7, "drop": ["fossil", 1.0]},
 }
 
 ## What spawns in each area: [kind, how many]. More appear over time, up to CAP.
@@ -270,7 +274,7 @@ func defeat(m: Dictionary) -> void:
 	if rng.randf() < float(drop[1]):
 		Mine.give(drop[0], 1)
 		msg += " It dropped %s." % Game.GOODS[drop[0]]["gift"]
-	if k.get("boss", false):
+	if m["kind"] == "king_slime":
 		Game.remember_for("bram", "%s beat the Slime King on the bottom floor of the Old Mine." % Game.PLAYER_NAME, "boss")
 		Gossip.start("bram", "%s beat the Slime King deep in the Old Mine" % Game.PLAYER_NAME, "you beat the Slime King")
 	Game.changed.emit()
